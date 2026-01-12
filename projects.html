@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Projects - Coding Wala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --vivid-green: #22c55e;
+            --clean-white: #ffffff;
+            --deep-navy: #111827;
+            --light-gray: #f1f5f9;
+            --sun-yellow: #facc15;
+            --coral-pink: #fb7185;
+            --ai-purple: #8b5cf6;
+            --ml-orange: #f97316;
+            --python-blue: #3776ab;
+            --web-orange: #f97316;
+            --data-green: #10b981;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--deep-navy);
+            overflow-x: hidden;
+            background-color: var(--light-gray);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--deep-navy), #1e293b);
+            color: var(--clean-white);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(
+                circle at 20% 30%,
+                rgba(37, 99, 235, 0.2) 0%,
+                transparent 20%
+            ),
+            radial-gradient(
+                circle at 80% 70%,
+                rgba(34, 197, 94, 0.2) 0%,
+                transparent 20%
+            );
+            background-size: 200px 200px;
+            animation: moveBackground 30s linear infinite;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 1;
+        }
+
+        @keyframes moveBackground {
+            0% {
+                background-position: 0 0, 0 0, 0 0;
+            }
+            100% {
+                background-position: 200px 200px, -200px -200px, 100px -100px;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .hero-section h1 {
+            font-weight: 900;
+            margin-bottom: 30px;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            background: linear-gradient(
+                45deg,
+                var(--clean-white),
+                var(--sun-yellow)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-section .one-liner {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 100px 0;
+            background: linear-gradient(
+                180deg,
+                var(--light-gray) 0%,
+                var(--clean-white) 100%
+            );
+            position: relative;
+        }
+
+        .process-section::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light-gray);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: -1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 800;
+            color: var(--deep-navy);
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            border-radius: 3px;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: var(--clean-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+            text-align: center;
+        }
+
+        .process-step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .process-step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .process-step:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--clean-white);
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-icon-1 {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--sun-yellow)
+            );
+        }
+
+        .step-icon-2 {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+        }
+
+        .step-icon-3 {
+            background: linear-gradient(
+                45deg,
+                var(--vivid-green),
+                var(--sun-yellow)
+            );
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 15px;
+        }
+
+        .process-step p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Gallery Section */
+        .projects-gallery {
+            padding: 100px 0;
+            background-color: var(--clean-white);
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            background-color: var(--clean-white);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            color: var(--deep-navy);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: var(--clean-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid var(--light-gray);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .preview-btn {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .project-card:hover .preview-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .preview-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .project-details {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--clean-white);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Technology specific colors */
+        .tech-ai {
+            background: linear-gradient(45deg, var(--ai-purple), #a78bfa);
+        }
+
+        .tech-ml {
+            background: linear-gradient(45deg, var(--ml-orange), #fb923c);
+        }
+
+        .tech-python {
+            background: linear-gradient(45deg, var(--python-blue), #60a5fa);
+        }
+
+        .tech-web {
+            background: linear-gradient(45deg, var(--web-orange), #fdba74);
+        }
+
+        .tech-data {
+            background: linear-gradient(45deg, var(--data-green), #34d399);
+        }
+
+        .tech-javascript {
+            background: linear-gradient(45deg, #f7df1e, #f0db4f);
+            color: var(--deep-navy);
+        }
+
+        .tech-react {
+            background: linear-gradient(45deg, #61dafb, #90cdf4);
+            color: var(--deep-navy);
+        }
+
+        .tech-nodejs {
+            background: linear-gradient(45deg, #339933, #68d391);
+        }
+
+        .tech-flutter {
+            background: linear-gradient(45deg, #02569b, #0ea5e9);
+        }
+
+        .tech-django {
+            background: linear-gradient(45deg, #092e20, #16a34a);
+        }
+
+        .tech-vue {
+            background: linear-gradient(45deg, #4fc08d, #86efac);
+            color: var(--deep-navy);
+        }
+
+        .tech-wordpress {
+            background: linear-gradient(45deg, #21759b, #60a5fa);
+        }
+
+        .tech-mongodb {
+            background: linear-gradient(45deg, #47a248, #86efac);
+        }
+
+        .tech-mysql {
+            background: linear-gradient(45deg, #4479a1, #60a5fa);
+        }
+
+        .tech-sqlite {
+            background: linear-gradient(45deg, #003b57, #0ea5e9);
+        }
+
+        .tech-php {
+            background: linear-gradient(45deg, #777bb4, #a78bfa);
+        }
+
+        .tech-html {
+            background: linear-gradient(45deg, #e34c26, #fb923c);
+        }
+
+        .tech-css {
+            background: linear-gradient(45deg, #1572b6, #60a5fa);
+        }
+
+        .tech-dart {
+            background: linear-gradient(45deg, #0175c2, #0ea5e9);
+        }
+
+        .tech-api {
+            background: linear-gradient(45deg, #ff6b6b, #fb923c);
+        }
+
+        .project-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .buy-now-btn {
+            background-color: var(--vivid-green);
+            color: var(--clean-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .buy-now-btn:hover {
+            background-color: #16a34a;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+            color: var(--clean-white);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .modal-header {
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            border: none;
+        }
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-footer {
+            border: none;
+            justify-content: space-between;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--vivid-green);
+            color: var(--clean-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #16a34a;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+            color: var(--clean-white);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--deep-navy);
+            color: var(--clean-white);
+            padding: 70px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+        }
+
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-form h3 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .contact-form .form-control {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form .form-control:focus {
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .contact-form .btn {
+            background-color: var(--primary-blue);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-info h3 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info p:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-info i {
+            margin-right: 15px;
+            color: var(--vivid-green);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info p:hover i {
+            transform: scale(1.2);
+            color: var(--sun-yellow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 60px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section .one-liner {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .process-step {
+                max-width: 100%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                margin-top: 30px;
+            }
+        }
+
+        /* Animations */
+        .animate__animated {
+            opacity: 0;
+        }
+
+        .animate__fadeInUp {
+            animation-name: fadeInUp;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 30px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-badge animate__animated animate__fadeInUp">
+                <i class="bi bi-star-fill"></i> Mini Projects
+            </div>
+            <h1 class="animate__animated animate__fadeInUp animate__delay-1s">
+                Get Expert Help with Your Academic Projects
+            </h1>
+            <p class="one-liner animate__animated animate__fadeInUp animate__delay-2s">
+                Professional guidance and implementation for your academic mini projects with expert support and documentation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title animate__animated animate__fadeInUp">Our Simple Process</h2>
+            
+            <div class="process-steps">
+                <div class="process-step animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="step-number">1</div>
+                    <div class="step-icon step-icon-1">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <h3>Preview the Model</h3>
+                    <p>Browse through our collection of mini projects and choose the one that best fits your academic requirements.</p>
+                </div>
+                
+                <div class="process-step animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="step-number">2</div>
+                    <div class="step-icon step-icon-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3>See If It's Right for You</h3>
+                    <p>Review the project details and features. Make sure it meets your academic needs and learning objectives.</p>
+                </div>
+                
+                <div class="process-step animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="step-number">3</div>
+                    <div class="step-icon step-icon-3">
+                        <i class="bi bi-whatsapp"></i>
+                    </div>
+                    <h3>Order on WhatsApp</h3>
+                    <p>Click the "Buy Now" button to connect with us on WhatsApp. We'll guide you through the process and deliver your project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Gallery Section -->
+    <section class="projects-gallery">
+        <div class="container">
+            <h2 class="section-title animate__animated animate__fadeInUp">Our Mini Projects</h2>
+            
+            <!-- Search Bar -->
+            <div class="search-container animate__animated animate__fadeInUp">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search projects by technology, title, or description...">
+                <i class="bi bi-search search-icon"></i>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults">
+                <i class="bi bi-search"></i>
+                <h3>No projects found</h3>
+                <p>Try searching with different keywords like "AI", "Python", "Web", etc.</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-1s" data-tech="web python html css javascript">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project1/400/200.jpg" alt="E-commerce Website">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project1/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">E-commerce Website</h3>
+                        <p class="project-description">Complete e-commerce platform with product catalog, cart, and payment integration.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-python">Python</span>
+                            <span class="tech-tag tech-html">HTML</span>
+                            <span class="tech-tag tech-css">CSS</span>
+                            <span class="tech-tag tech-javascript">JavaScript</span>
+                        </div>
+                        <div class="project-price">₹2,999</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20E-commerce%20Website%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-2s" data-tech="ai ml python api">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project2/400/200.jpg" alt="AI Chatbot">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project2/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">AI Chatbot</h3>
+                        <p class="project-description">Intelligent chatbot with natural language processing and machine learning capabilities.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-ai">AI</span>
+                            <span class="tech-tag tech-ml">ML</span>
+                            <span class="tech-tag tech-python">Python</span>
+                            <span class="tech-tag tech-api">API</span>
+                        </div>
+                        <div class="project-price">₹3,499</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20AI%20Chatbot%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-3s" data-tech="ml python data api">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project3/400/200.jpg" alt="ML Prediction Model">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project3/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">ML Prediction Model</h3>
+                        <p class="project-description">Machine learning model for data prediction with visualization dashboard.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-ml">ML</span>
+                            <span class="tech-tag tech-python">Python</span>
+                            <span class="tech-tag tech-data">Data</span>
+                            <span class="tech-tag tech-api">API</span>
+                        </div>
+                        <div class="project-price">₹3,999</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20ML%20Prediction%20Model%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-1s" data-tech="web react nodejs mongodb">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project4/400/200.jpg" alt="Task Management App">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project4/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Task Management App</h3>
+                        <p class="project-description">Collaborative task management application with real-time updates and notifications.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-react">React</span>
+                            <span class="tech-tag tech-nodejs">Node.js</span>
+                            <span class="tech-tag tech-mongodb">MongoDB</span>
+                        </div>
+                        <div class="project-price">₹2,499</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Task%20Management%20App%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-2s" data-tech="web python api javascript">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project5/400/200.jpg" alt="Weather Forecast App">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project5/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Weather Forecast App</h3>
+                        <p class="project-description">Real-time weather application with location-based forecasts and interactive maps.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-python">Python</span>
+                            <span class="tech-tag tech-api">API</span>
+                            <span class="tech-tag tech-javascript">JavaScript</span>
+                        </div>
+                        <div class="project-price">₹1,999</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Weather%20Forecast%20App%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-3s" data-tech="web wordpress php mysql">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project6/400/200.jpg" alt="Blog Management System">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project6/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Blog Management System</h3>
+                        <p class="project-description">Full-featured blog platform with admin panel, categories, and comment system.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-wordpress">WordPress</span>
+                            <span class="tech-tag tech-php">PHP</span>
+                            <span class="tech-tag tech-mysql">MySQL</span>
+                        </div>
+                        <div class="project-price">₹2,199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Blog%20Management%20System%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-1s" data-tech="web python django sqlite">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project7/400/200.jpg" alt="Inventory Management">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project7/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Inventory Management</h3>
+                        <p class="project-description">Comprehensive inventory tracking system with barcode scanning and reporting.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-python">Python</span>
+                            <span class="tech-tag tech-django">Django</span>
+                            <span class="tech-tag tech-sqlite">SQLite</span>
+                        </div>
+                        <div class="project-price">₹2,799</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Inventory%20Management%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-2s" data-tech="web vue javascript api">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project8/400/200.jpg" alt="Social Media Dashboard">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project8/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Social Media Dashboard</h3>
+                        <p class="project-description">Analytics dashboard for social media metrics with data visualization.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-web">Web</span>
+                            <span class="tech-tag tech-vue">Vue.js</span>
+                            <span class="tech-tag tech-javascript">JavaScript</span>
+                            <span class="tech-tag tech-api">API</span>
+                        </div>
+                        <div class="project-price">₹2,299</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Social%20Media%20Dashboard%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+
+                <div class="project-card animate__animated animate__fadeInUp animate__delay-3s" data-tech="ai flutter dart api">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/project9/400/200.jpg" alt="Mobile Learning App">
+                        <div class="project-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-image="https://picsum.photos/seed/project9/800/400.jpg">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Mobile Learning App</h3>
+                        <p class="project-description">Educational mobile app with interactive lessons and progress tracking.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag tech-ai">AI</span>
+                            <span class="tech-tag tech-flutter">Flutter</span>
+                            <span class="tech-tag tech-dart">Dart</span>
+                            <span class="tech-tag tech-api">API</span>
+                        </div>
+                        <div class="project-price">₹3,299</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20the%20Mobile%20Learning%20App%20project" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Preview Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="projectModalLabel">Project Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="" class="modal-image" id="modalProjectImage" alt="Project Preview">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20this%20project" class="whatsapp-btn">
+                        <i class="bi bi-whatsapp"></i> Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info animate__animated animate__fadeInUp">
+                        <h3>Contact Us</h3>
+                        <p><i class="bi bi-telephone-fill"></i> +91 7386895149</p>
+                        <p><i class="bi bi-envelope-fill"></i> codingwalateam@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-form animate__animated animate__fadeInUp">
+                        <h3>Get In Touch</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Project You're Interested In" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                            <button type="submit" class="btn">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Coding Wala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const projectCards = document.querySelectorAll('.project-card');
+            const noResults = document.getElementById('noResults');
+
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                let visibleCards = 0;
+
+                projectCards.forEach(card => {
+                    const title = card.querySelector('.project-title').textContent.toLowerCase();
+                    const description = card.querySelector('.project-description').textContent.toLowerCase();
+                    const techTags = card.getAttribute('data-tech').toLowerCase();
+
+                    if (title.includes(searchTerm) || 
+                        description.includes(searchTerm) || 
+                        techTags.includes(searchTerm) ||
+                        searchTerm === '') {
+                        card.classList.remove('hidden');
+                        visibleCards++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                // Show or hide no results message
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.classList.add('show');
+                } else {
+                    noResults.classList.remove('show');
+                }
+            });
+
+            // Handle modal image display
+            const projectModal = document.getElementById('projectModal');
+            const modalProjectImage = document.getElementById('modalProjectImage');
+            
+            projectModal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const imageSrc = button.getAttribute('data-image');
+                modalProjectImage.setAttribute('src', imageSrc);
+            });
+            
+            // Handle contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = this.querySelector('input[type="text"]').value;
+                const project = this.querySelectorAll('input[type="text"]')[1].value;
+                const email = this.querySelector('input[type="email"]').value;
+                
+                // Create WhatsApp message
+                const message = `Hello Coding Wala!%0A%0AMy name is ${name}.%0AI'm interested in: ${project}.%0AYou can contact me at: ${email}`;
+                
+                // Open WhatsApp with pre-filled message
+                window.open(`https://wa.me/917386895149?text=${message}`, '_blank');
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Add animation classes when elements come into view
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.animate__animated').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

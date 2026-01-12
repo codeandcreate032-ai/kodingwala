@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogoCraft - Buy Professional Logos Online</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Easy Theming --- */
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --accent-color: #28a745;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #555;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        /* --- Global Styles & Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+        h3 { font-size: 1.25rem; }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        .btn-accent:hover {
+            background-color: #218838;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* --- Search Bar --- */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-color);
+            border-radius: 50px;
+            padding: 8px 20px;
+            flex-grow: 1;
+            max-width: 500px;
+        }
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .search-bar i {
+            color: var(--text-color);
+            margin-right: 10px;
+        }
+
+        /* --- Back Button --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+        }
+        .hero h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        /* --- How It Works Section --- */
+        .how-it-works .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .step-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .step-card h3 {
+            font-size: 1.5rem;
+        }
+
+        /* --- Marketplace Section --- */
+        .marketplace {
+            background-color: var(--light-color);
+        }
+        .marketplace-container {
+            display: flex;
+            gap: 2rem;
+        }
+        .filters-sidebar {
+            flex: 0 0 250px;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .filters-sidebar h3 {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .logo-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .logo-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .logo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .logo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+        .logo-card-content {
+            padding: 1.5rem;
+        }
+        .logo-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .logo-card .price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .logo-card .card-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .logo-card .view-details-btn {
+            flex: 1;
+        }
+        .logo-card .buy-now-btn {
+            flex: 1;
+        }
+
+        /* --- Modal --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideIn 0.4s ease;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-header h2 {
+            margin: 0;
+            text-align: left;
+        }
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: var(--dark-color);
+        }
+        .modal-body {
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+        .modal-body img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: var(--light-color);
+        }
+        .modal-details {
+            flex: 1;
+        }
+        .modal-details .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        .modal-details p {
+            margin-bottom: 1.5rem;
+        }
+        .modal-details .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+
+        /* --- Packages Section --- */
+        .packages .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .package-card {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .package-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+        .package-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .package-card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .package-card .price span {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        .package-card ul {
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .package-card ul li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        .package-card ul li i {
+            color: var(--accent-color);
+            margin-right: 0.75rem;
+        }
+        
+        /* --- Testimonials Section --- */
+        .testimonials {
+            background-color: var(--light-color);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .testimonial-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-card h4 {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        .testimonial-card h4 span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-top: 0.25rem;
+        }
+
+        /* --- FAQ Section --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        .faq-question:hover {
+            background-color: var(--light-color);
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.5rem;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px; /* Arbitrary large value */
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+            padding: 60px 0 20px 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-grid h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .footer-grid ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-grid a {
+            color: #ccc;
+        }
+        .footer-grid a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            font-size: 0.9rem;
+        }
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #555;
+            background: #444;
+            color: #fff;
+            border-radius: 5px 0 0 5px;
+        }
+        .newsletter-form input::placeholder {
+            color: #ccc;
+        }
+        .newsletter-form .btn {
+            border-radius: 0 5px 5px 0;
+        }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .marketplace-container {
+                flex-direction: column;
+            }
+            .filters-sidebar {
+                flex: 1;
+                position: static;
+            }
+            .modal-body {
+                flex-direction: column;
+                align-items: center;
+            }
+            .package-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header .container {
+                justify-content: center;
+            }
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: unset;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-palette"></i> LogoCraft</a>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search for logos...">
+            </div>
+            <a href="#" class="back-button" onclick="history.back()"><i class="fas fa-arrow-left"></i> Back</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>The Perfect Logo is Waiting</h1>
+                <p>Browse thousands of professional, ready-to-use logos and find the one that defines your brand. Instant download, commercial rights included.</p>
+                <a href="#marketplace" class="btn btn-accent">Browse Logos</a>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section-padding">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step-card">
+                        <i class="fas fa-search"></i>
+                        <h3>1. Browse & Discover</h3>
+                        <p>Use our powerful filters to find the perfect logo by category, style, and price.</p>
+                    </div>
+                    <div class="step-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>2. Choose & Customize</h3>
+                        <p>Found one you love? Select a package and customize it with your brand name and colors.</p>
+                    </div>
+                    <div class="step-card">
+                        <i class="fas fa-download"></i>
+                        <h3>3. Download & Use</h3>
+                        <p>Get instant access to your logo files in multiple formats, ready for websites, business cards, and more.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="marketplace section-padding">
+            <div class="container">
+                <h2>Browse Our Logo Marketplace</h2>
+                <div class="marketplace-container">
+                    <aside class="filters-sidebar">
+                        <h3><i class="fas fa-filter"></i> Filters</h3>
+                        <div class="filter-group">
+                            <label for="category-filter">Category</label>
+                            <select id="category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="tech">Technology</option>
+                                <option value="food">Food & Drink</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="finance">Finance</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="style-filter">Style</label>
+                            <select id="style-filter">
+                                <option value="all">All Styles</option>
+                                <option value="modern">Modern</option>
+                                <option value="classic">Classic</option>
+                                <option value="minimalist">Minimalist</option>
+                                <option value="playful">Playful</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="price-filter">Max Price</label>
+                            <input type="number" id="price-filter" placeholder="e.g., 100" min="0">
+                        </div>
+                    </aside>
+                    <div class="logo-grid" id="logo-grid">
+                        <!-- Logo Cards will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials section-padding">
+            <div class="container">
+                <h2>What Our Clients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"LogoCraft made it incredibly easy to find a professional logo for my startup. The quality is outstanding and the download was instant!"</p>
+                        <h4>Jane Doe <span>CEO, TechVentures</span></h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"I was struggling with my brand identity until I found LogoCraft. The variety of styles is amazing, and I found the perfect logo within minutes."</p>
+                        <h4>John Smith <span>Founder, The Gourmet Spot</span></h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"The commercial rights included in the price gave me peace of mind. A fantastic service for any entrepreneur."</p>
+                        <h4>Emily White <span>Owner, Urban Threads</span></h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="section-padding">
+            <div class="container">
+                <h2>Choose Your Package</h2>
+                <div class="package-grid">
+                    <div class="package-card">
+                        <h3>Basic</h3>
+                        <div class="price">$49 <span>/logo</span></div>
+                        <p>Perfect for startups and personal projects.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> High-Resolution PNG</li>
+                            <li><i class="fas fa-check-circle"></i> Full Commercial Rights</li>
+                            <li><i class="fas fa-check-circle"></i> 1 Revisions</li>
+                            <li><i class="fas fa-times-circle" style="color: #ccc;"></i> Vector Source File</li>
+                            <li><i class="fas fa-times-circle" style="color: #ccc;"></i> Brand Guidelines</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                    <div class="package-card featured">
+                        <h3>Standard</h3>
+                        <div class="price">$99 <span>/logo</span></div>
+                        <p>Our most popular package for growing businesses.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> High-Resolution PNG & JPG</li>
+                            <li><i class="fas fa-check-circle"></i> Full Commercial Rights</li>
+                            <li><i class="fas fa-check-circle"></i> 3 Revisions</li>
+                            <li><i class="fas fa-check-circle"></i> Vector Source File (AI, EPS)</li>
+                            <li><i class="fas fa-times-circle" style="color: #ccc;"></i> Brand Guidelines</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                    <div class="package-card">
+                        <h3>Premium</h3>
+                        <div class="price">$199 <span>/logo</span></div>
+                        <p>The complete branding solution for professionals.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> All File Formats</li>
+                            <li><i class="fas fa-check-circle"></i> Full Commercial Rights</li>
+                            <li><i class="fas fa-check-circle"></i> Unlimited Revisions</li>
+                            <li><i class="fas fa-check-circle"></i> Vector Source File (AI, EPS)</li>
+                            <li><i class="fas fa-check-circle"></i> Social Media Kit & Brand Guidelines</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section-padding">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">What file formats will I receive? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Depending on your package, you'll receive high-resolution PNG, JPG, and vector files (AI, EPS, SVG). Vector files are essential for scaling your logo to any size without losing quality.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I use the logo for commercial purposes? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Yes! All purchases come with full commercial rights. You can use your new logo on your website, social media, business cards, merchandise, and any other commercial application.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What if I need changes to the logo? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Our Standard and Premium packages include revisions. The Basic package includes one minor revision. We'll work with you to ensure you're happy with the final result.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How does the download process work? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">
+                            <p>Once your purchase is complete, you'll receive an instant download link via email. You can also access your files anytime from your account dashboard on LogoCraft.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>LogoCraft</h3>
+                    <p>Your partner in professional branding. High-quality logos, instant delivery.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#marketplace">Browse Logos</a></li>
+                        <li><a href="#packages">Pricing</a></li>
+                        <li><a href="#">Become a Designer</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">License Agreement</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest logos and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LogoCraft. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Logo Details -->
+    <div id="logoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Logo Title</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="Logo">
+                <div class="modal-details">
+                    <p id="modal-description">This is a fantastic logo suitable for any modern business.</p>
+                    <div class="price" id="modal-price">$99</div>
+                    <div class="modal-actions">
+                        <button class="btn btn-accent buy-now-btn">Buy Now</button>
+                        <a href="#packages" class="btn">View Packages</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Sample Logo Data ---
+            const logos = [
+                { id: 1, name: 'Tech Sphere', category: 'tech', style: 'modern', price: 89, image: 'https://via.placeholder.com/400x400/4A90E2/ffffff?text=Tech+Logo' },
+                { id: 2, name: 'Bite & Brew', category: 'food', style: 'playful', price: 65, image: 'https://via.placeholder.com/400x400/F5A623/ffffff?text=Food+Logo' },
+                { id: 3, name: 'Chic Style', category: 'fashion', style: 'minimalist', price: 120, image: 'https://via.placeholder.com/400x400/BD10E0/ffffff?text=Fashion+Logo' },
+                { id: 4, name: 'SecureVault', category: 'finance', style: 'classic', price: 150, image: 'https://via.placeholder.com/400x400/50E3C2/ffffff?text=Finance+Logo' },
+                { id: 5, name: 'CodeCraft', category: 'tech', style: 'minimalist', price: 99, image: 'https://via.placeholder.com/400x400/7B68EE/ffffff?text=Code+Logo' },
+                { id: 6, name: 'The Gourmet Spot', category: 'food', style: 'classic', price: 75, image: 'https://via.placeholder.com/400x400/D0021B/ffffff?text=Gourmet+Logo' },
+                { id: 7, name: 'Urban Threads', category: 'fashion', style: 'modern', price: 110, image: 'https://via.placeholder.com/400x333/333333/ffffff?text=Threads+Logo' },
+                { id: 8, name: 'Pinnacle Finance', category: 'finance', style: 'modern', price: 140, image: 'https://via.placeholder.com/400x400/00897B/ffffff?text=Pinnacle+Logo' },
+                { id: 9, name: 'DataFlow', category: 'tech', style: 'playful', price: 95, image: 'https://via.placeholder.com/400x400/FF6F61/ffffff?text=Data+Logo' },
+                { id: 10, name: 'Sip & Savor', category: 'food', style: 'minimalist', price: 55, image: 'https://via.placeholder.com/400x400/8BC34A/ffffff?text=Sip+Logo' },
+                { id: 11, name: 'Elegance Wear', category: 'fashion', style: 'classic', price: 130, image: 'https://via.placeholder.com/400x400/607D8B/ffffff?text=Elegance+Logo' },
+                { id: 12, name: 'Capital Growth', category: 'finance', style: 'minimalist', price: 160, image: 'https://via.placeholder.com/400x400/FFC107/000000?text=Growth+Logo' }
+            ];
+
+            const logoGrid = document.getElementById('logo-grid');
+            const categoryFilter = document.getElementById('category-filter');
+            const styleFilter = document.getElementById('style-filter');
+            const priceFilter = document.getElementById('price-filter');
+            const searchInput = document.getElementById('search-input');
+            const modal = document.getElementById('logoModal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalImage = document.getElementById('modal-image');
+            const modalDescription = document.getElementById('modal-description');
+            const modalPrice = document.getElementById('modal-price');
+            const closeModalBtn = document.querySelector('.close');
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            let currentLogo = null;
+
+            // --- Notification Function ---
+            function showNotification(message, isSuccess = true) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed; bottom: 20px; right: 20px; background: ${isSuccess ? 'var(--accent-color)' : 'var(--primary-color)'}; 
+                    color: white; padding: 15px 25px; border-radius: 5px; box-shadow: var(--shadow-hover);
+                    z-index: 3000; animation: slideIn 0.3s ease;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 3000);
+            }
+
+            // --- Handle Purchase via WhatsApp ---
+            function handleBuyNow(logo) {
+                // Your WhatsApp number with country code (91 for India)
+                const phoneNumber = '917386895149'; 
+                
+                // Pre-filled message
+                const message = `Hi! I am interested in buying the logo: "${logo.name}" priced at $${logo.price}.`;
+                
+                // Create the WhatsApp URL
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+                // Open the URL in a new tab
+                window.open(whatsappUrl, '_blank');
+
+                // Show a confirmation notification
+                showNotification('Redirecting you to WhatsApp to complete your purchase.');
+            }
+
+            // --- Render Logos Function ---
+            function renderLogos(logosToRender) {
+                logoGrid.innerHTML = '';
+                if (logosToRender.length === 0) {
+                    logoGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; font-size: 1.2rem;">No logos found matching your criteria.</p>';
+                    return;
+                }
+                logosToRender.forEach(logo => {
+                    const card = document.createElement('div');
+                    card.className = 'logo-card';
+                    card.dataset.category = logo.category;
+                    card.dataset.style = logo.style;
+                    card.dataset.price = logo.price;
+                    card.innerHTML = `
+                        <img src="${logo.image}" alt="${logo.name}">
+                        <div class="logo-card-content">
+                            <h3>${logo.name}</h3>
+                            <div class="price">$${logo.price}</div>
+                            <div class="card-actions">
+                                <button class="btn view-details-btn" data-id="${logo.id}">View Details</button>
+                                <button class="btn btn-accent buy-now-btn" data-id="${logo.id}">Buy Now</button>
+                            </div>
+                        </div>
+                    `;
+                    logoGrid.appendChild(card);
+                });
+                attachCardListeners();
+            }
+
+            // --- Master Filter Function ---
+            function filterAndRenderLogos() {
+                const categoryValue = categoryFilter.value;
+                const styleValue = styleFilter.value;
+                const maxPrice = parseInt(priceFilter.value) || Infinity;
+                const searchTerm = searchInput.value.toLowerCase();
+
+                const filteredLogos = logos.filter(logo => {
+                    const categoryMatch = categoryValue === 'all' || logo.category === categoryValue;
+                    const styleMatch = styleValue === 'all' || logo.style === styleValue;
+                    const priceMatch = logo.price <= maxPrice;
+                    const searchMatch = logo.name.toLowerCase().includes(searchTerm);
+                    return categoryMatch && styleMatch && priceMatch && searchMatch;
+                });
+
+                renderLogos(filteredLogos);
+            }
+
+            // --- Initial Render ---
+            renderLogos(logos);
+
+            // --- Event Listeners for Filters ---
+            categoryFilter.addEventListener('change', filterAndRenderLogos);
+            styleFilter.addEventListener('change', filterAndRenderLogos);
+            priceFilter.addEventListener('input', filterAndRenderLogos);
+            searchInput.addEventListener('input', filterAndRenderLogos);
+            
+            // --- Attach Listeners to Card Buttons ---
+            function attachCardListeners() {
+                const viewDetailsBtns = document.querySelectorAll('.view-details-btn');
+                const buyNowBtns = document.querySelectorAll('.buy-now-btn');
+
+                viewDetailsBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const logoId = parseInt(btn.dataset.id);
+                        currentLogo = logos.find(l => l.id === logoId);
+                        if (currentLogo) {
+                            modalTitle.textContent = currentLogo.name;
+                            modalImage.src = currentLogo.image;
+                            modalImage.alt = currentLogo.name;
+                            modalDescription.textContent = `This is the "${currentLogo.name}" logo. A perfect choice for your brand, available in our standard and premium packages.`;
+                            modalPrice.textContent = `$${currentLogo.price}`;
+                            modal.style.display = 'block';
+                        }
+                    });
+                });
+
+                buyNowBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const logoId = parseInt(btn.dataset.id);
+                        const logo = logos.find(l => l.id === logoId);
+                        if (logo) {
+                            handleBuyNow(logo);
+                        }
+                    });
+                });
+            }
+
+            // --- Modal Logic ---
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // --- Modal Buy Now Button ---
+            const modalBuyNowBtn = document.querySelector('.modal-actions .buy-now-btn');
+            modalBuyNowBtn.addEventListener('click', () => {
+                if (currentLogo) {
+                    handleBuyNow(currentLogo);
+                }
+            });
+
+            // --- FAQ Accordion Logic ---
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    item.classList.toggle('active');
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

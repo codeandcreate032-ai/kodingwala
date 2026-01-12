@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Associates - Your Partners in Justice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #0d1b2a;
+            --secondary-color: #1b263b;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0.8)), url('https://picsum.photos/seed/legaljustice/1920/1080.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Home Page - Expertise Section */
+        .expertise {
+            background: var(--light-color);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .expertise-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .expertise-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .expertise-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Recent Wins Section */
+        .wins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .win-card {
+            background: white;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .win-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .win-card .date {
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quick Links Section */
+        .quick-links {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .quick-links .section-title h2 {
+            color: white;
+        }
+
+        .quick-links .section-title h2::after {
+            background: var(--accent-color);
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .quick-link-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .quick-link-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-link-card h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .quick-link-card a {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            padding: 1rem;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Team Profiles */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .team-card-content {
+            padding: 1.5rem;
+        }
+
+        .team-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .position {
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .team-card .bio {
+            margin-bottom: 1rem;
+        }
+
+        .team-card .contact {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .team-card .contact a {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Awards Section */
+        .awards {
+            background: var(--light-color);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .award-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .award-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Services Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Team Page */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .staff-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .staff-card-content {
+            padding: 1.5rem;
+        }
+
+        .staff-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .staff-card .position {
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .staff-card .specialties {
+            margin-bottom: 1rem;
+        }
+
+        .staff-card .specialties span {
+            display: inline-block;
+            background: var(--light-color);
+            padding: 3px 8px;
+            margin: 2px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .staff-card .contact {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .staff-card .contact a {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 4px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 1rem;
+            width: 30px;
+            text-align: center;
+            margin-top: 0.2rem;
+        }
+
+        .contact-form {
+            padding: 2rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+        }
+
+        .footer-bottom a {
+            color: var(--accent-color);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-color);
+        }
+
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-content::before,
+        .testimonial-content::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--accent-color);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-content::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .testimonial-content::after {
+            bottom: -40px;
+            right: -20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .testimonial-author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 4px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Consultation Modal */
+        .consultation-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .consultation-form .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .consultation-form select.form-control {
+            cursor: pointer;
+        }
+
+        /* Newsletter Popup */
+        .newsletter-popup {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .newsletter-popup .modal-header {
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .newsletter-popup i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-popup p {
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+        }
+
+        /* Urgent Help Banner */
+        .urgent-help {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .urgent-help:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .urgent-help i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .urgent-help span {
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+            }
+
+            nav ul li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .urgent-help {
+                bottom: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            .urgent-help i {
+                font-size: 1.2rem;
+            }
+
+            .urgent-help span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+
+        .py-1 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-2 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-3 { padding-top: 3rem; padding-bottom: 3rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Legal Associates</span>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#services" class="nav-link">Services</a></li>
+                        <li><a href="#team" class="nav-link">Team</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Your Partners in Justice</h1>
+                    <p>Experienced legal professionals dedicated to protecting your rights and interests</p>
+                    <a href="#consultation" class="btn" id="requestConsultation">Request Consultation</a>
+                </div>
+            </div>
+
+            <!-- Areas of Expertise Section -->
+            <section class="expertise">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Areas of Expertise</h2>
+                        <p>Our team of experienced attorneys specializes in various areas of law</p>
+                    </div>
+                    <div class="expertise-grid">
+                        <div class="expertise-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>Corporate Law</h3>
+                            <p>Comprehensive legal services for businesses of all sizes, from startups to established corporations.</p>
+                        </div>
+                        <div class="expertise-card">
+                            <i class="fas fa-home"></i>
+                            <h3>Property Law</h3>
+                            <p>Expert guidance on real estate transactions, property disputes, and land use regulations.</p>
+                        </div>
+                        <div class="expertise-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Family Law</h3>
+                            <p>Compassionate representation in divorce, child custody, adoption, and other family matters.</p>
+                        </div>
+                        <div class="expertise-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Criminal Defense</h3>
+                            <p>Aggressive defense strategies to protect your rights and freedom in criminal proceedings.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Case Wins Section -->
+            <section>
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Recent Case Wins</h2>
+                        <p>Recent successes in achieving favorable outcomes for our clients</p>
+                    </div>
+                    <div class="wins-grid">
+                        <div class="win-card">
+                            <h3>Corporate Merger Success</h3>
+                            <div class="date">June 2023</div>
+                            <p>Successfully negotiated and finalized a $50M merger between two technology companies, ensuring regulatory compliance and favorable terms for our client.</p>
+                        </div>
+                        <div class="win-card">
+                            <h3>Property Dispute Resolution</h3>
+                            <div class="date">May 2023</div>
+                            <p>Secured a favorable settlement in a complex commercial property dispute involving zoning violations and easement rights.</p>
+                        </div>
+                        <div class="win-card">
+                            <h3>Criminal Case Acquittal</h3>
+                            <div class="date">April 2023</div>
+                            <p>Achieved a complete acquittal for our client in a high-profile white-collar criminal case after presenting compelling evidence of procedural errors.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Links Section -->
+            <section class="quick-links">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Quick Links</h2>
+                        <p>Access our most requested services and resources</p>
+                    </div>
+                    <div class="quick-links-grid">
+                        <div class="quick-link-card">
+                            <h3>Legal Consultation</h3>
+                            <p>Schedule a consultation with one of our experienced attorneys to discuss your legal needs.</p>
+                            <a href="#consultation">Book Now</a>
+                        </div>
+                        <div class="quick-link-card">
+                            <h3>Document Review</h3>
+                            <p>Have our legal team review your contracts, agreements, or other legal documents.</p>
+                            <a href="#contact">Request Review</a>
+                        </div>
+                        <div class="quick-link-card">
+                            <h3>Legal Resources</h3>
+                            <p>Access our library of legal guides, articles, and frequently asked questions.</p>
+                            <a href="#resources">View Resources</a>
+                        </div>
+                        <div class="quick-link-card">
+                            <h3>Emergency Legal Help</h3>
+                            <p>Need immediate legal assistance? Contact our emergency hotline for urgent matters.</p>
+                            <a href="#contact">Get Help Now</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Client Testimonials</h2>
+                        <p>What our clients say about our services</p>
+                    </div>
+                    <div class="testimonial-slider">
+                        <div class="testimonial-slide active">
+                            <div class="testimonial-content">
+                                Legal Associates provided exceptional representation during our company's merger. Their attention to detail and strategic approach ensured a smooth process and favorable outcome. I highly recommend their services.
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/client1/100/100.jpg" alt="Client 1">
+                                <div class="testimonial-author-info">
+                                    <h4>Robert Johnson</h4>
+                                    <p>CEO, Tech Innovations Inc.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                During a difficult family law matter, the attorneys at Legal Associates showed both professionalism and compassion. They guided me through every step of the process and achieved a result that protected my children's interests.
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/client2/100/100.jpg" alt="Client 2">
+                                <div class="testimonial-author-info">
+                                    <h4>Sarah Williams</h4>
+                                    <p>Client</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                When I faced criminal charges, I was terrified. The defense team at Legal Associates was incredible - they were thorough, prepared, and ultimately secured my acquittal. I owe them my freedom.
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/client3/100/100.jpg" alt="Client 3">
+                                <div class="testimonial-author-info">
+                                    <h4>Michael Chen</h4>
+                                    <p>Client</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-controls">
+                            <button class="testimonial-btn" id="prevTestimonial">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="testimonial-btn" id="nextTestimonial">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Legal Associates</h2>
+                    <p>Our history, mission, and commitment to excellence</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our History</h3>
+                        <p>Founded in 1995, Legal Associates has grown from a small practice to one of the most respected law firms in the region. Our founders, John Smith and Mary Johnson, established the firm with a commitment to providing exceptional legal services with integrity and dedication.</p>
+                        <p>Over the past three decades, we've expanded our team and areas of practice while maintaining our core values of client-centered service and legal excellence. Today, we represent individuals, businesses, and organizations across a wide spectrum of legal matters.</p>
+                        
+                        <h3 class="mt-3">Our Mission</h3>
+                        <p>At Legal Associates, our mission is to provide outstanding legal representation that protects our clients' rights and interests. We strive to achieve the best possible outcomes through strategic thinking, thorough preparation, and unwavering advocacy.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://picsum.photos/seed/office/600/400.jpg" alt="Legal Associates Office">
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="section-title">
+                        <h2>Our Values</h2>
+                    </div>
+                    <div class="values">
+                        <div class="value-card">
+                            <i class="fas fa-handshake"></i>
+                            <h3>Integrity</h3>
+                            <p>We uphold the highest ethical standards in all our professional dealings, maintaining honesty and transparency with our clients.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-user-shield"></i>
+                            <h3>Client-Centered</h3>
+                            <p>Our clients' needs are at the center of everything we do. We provide personalized attention and tailored legal solutions.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Excellence</h3>
+                            <p>We pursue excellence through continuous learning, meticulous preparation, and innovative legal strategies.</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-balance-scale-left"></i>
+                            <h3>Justice</h3>
+                            <p>We are committed to upholding justice and the rule of law, advocating fiercely for our clients' rights and interests.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="section-title">
+                        <h2>Our Partners</h2>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <img src="https://picsum.photos/seed/partner1/400/400.jpg" alt="John Smith">
+                            <div class="team-card-content">
+                                <h3>John Smith</h3>
+                                <div class="position">Founding Partner</div>
+                                <div class="bio">
+                                    With over 30 years of experience, John specializes in corporate law and mergers & acquisitions. He has represented Fortune 500 companies and led some of the region's most significant business transactions.
+                                </div>
+                                <div class="contact">
+                                    <a href="mailto:john.smith@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                    <a href="tel:+1234567890"><i class="fas fa-phone"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://picsum.photos/seed/partner2/400/400.jpg" alt="Mary Johnson">
+                            <div class="team-card-content">
+                                <h3>Mary Johnson</h3>
+                                <div class="position">Founding Partner</div>
+                                <div class="bio">
+                                    Mary is a renowned expert in family law with a track record of achieving favorable outcomes in complex divorce and custody cases. She is known for her compassionate approach and fierce advocacy.
+                                </div>
+                                <div class="contact">
+                                    <a href="mailto:mary.johnson@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                    <a href="tel:+1234567891"><i class="fas fa-phone"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://picsum.photos/seed/partner3/400/400.jpg" alt="Robert Davis">
+                            <div class="team-card-content">
+                                <h3>Robert Davis</h3>
+                                <div class="position">Senior Partner</div>
+                                <div class="bio">
+                                    Robert specializes in criminal defense and civil litigation. With a background as a former prosecutor, he brings unique insight to defense strategies and has an impressive record of courtroom victories.
+                                </div>
+                                <div class="contact">
+                                    <a href="mailto:robert.davis@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                    <a href="tel:+1234567892"><i class="fas fa-phone"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Comprehensive legal solutions tailored to your needs</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Corporate Law</h3>
+                        <p>From business formation to complex mergers, our corporate law team provides comprehensive legal services for businesses of all sizes.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-home"></i>
+                        <h3>Property Law</h3>
+                        <p>Expert guidance on real estate transactions, property disputes, zoning issues, and land use regulations.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Family Law</h3>
+                        <p>Compassionate representation in divorce, child custody, adoption, prenuptial agreements, and other family matters.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Criminal Defense</h3>
+                        <p>Aggressive defense strategies to protect your rights and freedom in criminal proceedings, from misdemeanors to serious felonies.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-file-contract"></i>
+                        <h3>Contracts</h3>
+                        <p>Drafting, reviewing, and negotiating contracts to protect your interests and ensure legal compliance.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Mediation</h3>
+                        <p>Professional mediation services to resolve disputes efficiently and cost-effectively without going to court.</p>
+                        <a href="#consultation" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Page -->
+        <section id="team" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Team</h2>
+                    <p>Meet our experienced legal professionals</p>
+                </div>
+
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff1/400/400.jpg" alt="Emily Wilson">
+                        <div class="staff-card-content">
+                            <h3>Emily Wilson</h3>
+                            <div class="position">Senior Associate</div>
+                            <div class="bio">
+                                Emily specializes in corporate law with particular expertise in technology startups and intellectual property matters.
+                            </div>
+                            <div class="specialties">
+                                <span>Corporate Law</span>
+                                <span>Intellectual Property</span>
+                                <span>Technology Law</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:emily.wilson@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567893"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff2/400/400.jpg" alt="James Thompson">
+                        <div class="staff-card-content">
+                            <h3>James Thompson</h3>
+                            <div class="position">Associate</div>
+                            <div class="bio">
+                                James focuses on real estate law, representing both commercial and residential clients in transactions and disputes.
+                            </div>
+                            <div class="specialties">
+                                <span>Real Estate Law</span>
+                                <span>Property Disputes</span>
+                                <span>Zoning</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:james.thompson@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567894"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff3/400/400.jpg" alt="Lisa Anderson">
+                        <div class="staff-card-content">
+                            <h3>Lisa Anderson</h3>
+                            <div class="position">Associate</div>
+                            <div class="bio">
+                                Lisa is dedicated to family law, helping clients navigate difficult situations with empathy and expert legal guidance.
+                            </div>
+                            <div class="specialties">
+                                <span>Family Law</span>
+                                <span>Divorce</span>
+                                <span>Child Custody</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:lisa.anderson@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567895"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff4/400/400.jpg" alt="Michael Brown">
+                        <div class="staff-card-content">
+                            <h3>Michael Brown</h3>
+                            <div class="position">Associate</div>
+                            <div class="bio">
+                                Michael specializes in criminal defense, with a proven track record of protecting clients' rights in the criminal justice system.
+                            </div>
+                            <div class="specialties">
+                                <span>Criminal Defense</span>
+                                <span>DUI Defense</span>
+                                <span>White Collar Crime</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:michael.brown@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567896"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff5/400/400.jpg" alt="Sarah Martinez">
+                        <div class="staff-card-content">
+                            <h3>Sarah Martinez</h3>
+                            <div class="position">Associate</div>
+                            <div class="bio">
+                                Sarah focuses on employment law, representing both employees and employers in workplace disputes and contract negotiations.
+                            </div>
+                            <div class="specialties">
+                                <span>Employment Law</span>
+                                <span>Discrimination</span>
+                                <span>Workplace Harassment</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:sarah.martinez@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567897"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <img src="https://picsum.photos/seed/staff6/400/400.jpg" alt="David Lee">
+                        <div class="staff-card-content">
+                            <h3>David Lee</h3>
+                            <div class="position">Associate</div>
+                            <div class="bio">
+                                David specializes in immigration law, helping individuals and businesses navigate complex immigration processes and regulations.
+                            </div>
+                            <div class="specialties">
+                                <span>Immigration Law</span>
+                                <span>Visa Applications</span>
+                                <span>Deportation Defense</span>
+                            </div>
+                            <div class="contact">
+                                <a href="mailto:david.lee@legalassociates.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+1234567898"><i class="fas fa-phone"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our legal team</p>
+                </div>
+
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Office Information</h3>
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Legal Avenue<br>Downtown District<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>Main: (123) 456-7890<br>Emergency: (123) 456-7891</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@legalassociates.com<br>emergency@legalassociates.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Office Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095919355!2d-74.00425878459418!3d40.74844037933028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1657254875085!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Legal Associates</h3>
+                    <p>With over 25 years of experience, Legal Associates is committed to providing exceptional legal services with integrity and dedication.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Practice Areas</h3>
+                    <ul>
+                        <li><a href="#services">Corporate Law</a></li>
+                        <li><a href="#services">Family Law</a></li>
+                        <li><a href="#services">Property Law</a></li>
+                        <li><a href="#services">Criminal Defense</a></li>
+                        <li><a href="#services">Contracts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#disclaimer">Legal Disclaimer</a></li>
+                        <li><a href="#accessibility">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Legal Associates. All Rights Reserved. | <a href="#disclaimer">Legal Disclaimer</a> | <a href="#privacy">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Consultation Modal -->
+    <div class="modal" id="consultationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request a Consultation</h2>
+                <button class="modal-close" id="closeConsultationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="consultation-form" id="consultationForm">
+                    <div class="form-group">
+                        <label for="consult-name">Your Name</label>
+                        <input type="text" id="consult-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-email">Email</label>
+                        <input type="email" id="consult-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-phone">Phone</label>
+                        <input type="tel" id="consult-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-service">Area of Legal Need</label>
+                        <select id="consult-service" class="form-control" required>
+                            <option value="">Select a service</option>
+                            <option value="corporate">Corporate Law</option>
+                            <option value="family">Family Law</option>
+                            <option value="property">Property Law</option>
+                            <option value="criminal">Criminal Defense</option>
+                            <option value="contracts">Contracts</option>
+                            <option value="mediation">Mediation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-date">Preferred Date</label>
+                        <input type="date" id="consult-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-time">Preferred Time</label>
+                        <select id="consult-time" class="form-control" required>
+                            <option value="">Select a time</option>
+                            <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                            <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                            <option value="evening">Evening (5:00 PM - 7:00 PM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="consult-message">Brief Description of Your Legal Issue</label>
+                        <textarea id="consult-message" class="form-control" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Request Consultation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Popup -->
+    <div class="modal" id="newsletterPopup">
+        <div class="modal-content newsletter-popup">
+            <div class="modal-header">
+                <button class="modal-close" id="closeNewsletterPopup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-envelope-open-text"></i>
+                <h2>Stay Informed</h2>
+                <p>Subscribe to our newsletter for legal updates, case studies, and firm news.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="form-control" placeholder="Your email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Urgent Help Banner -->
+    <div class="urgent-help" id="urgentHelp">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>Urgent Legal Help</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const consultationModal = document.getElementById('consultationModal');
+        const closeConsultationModal = document.getElementById('closeConsultationModal');
+        const newsletterPopup = document.getElementById('newsletterPopup');
+        const closeNewsletterPopup = document.getElementById('closeNewsletterPopup');
+        const urgentHelp = document.getElementById('urgentHelp');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const prevTestimonial = document.getElementById('prevTestimonial');
+        const nextTestimonial = document.getElementById('nextTestimonial');
+        const consultationForm = document.getElementById('consultationForm');
+        const contactForm = document.getElementById('contactForm');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const requestConsultation = document.getElementById('requestConsultation');
+
+        // Current page tracking
+        let currentPage = 'home';
+        let currentTestimonial = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show only home page initially
+            showPage('home');
+            
+            // Show newsletter popup after 10 seconds
+            setTimeout(() => {
+                newsletterPopup.classList.add('active');
+            }, 10000);
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('href').substring(1);
+                showPage(targetPage);
+                
+                // Close mobile menu if open
+                nav.classList.remove('active');
+            });
+        });
+
+        // Show page function
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${pageId}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Consultation modal
+        requestConsultation.addEventListener('click', (e) => {
+            e.preventDefault();
+            consultationModal.classList.add('active');
+        });
+
+        document.querySelectorAll('a[href="#consultation"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                consultationModal.classList.add('active');
+            });
+        });
+
+        closeConsultationModal.addEventListener('click', () => {
+            consultationModal.classList.remove('active');
+        });
+
+        // Newsletter popup
+        closeNewsletterPopup.addEventListener('click', () => {
+            newsletterPopup.classList.remove('active');
+        });
+
+        // Urgent help banner
+        urgentHelp.addEventListener('click', () => {
+            consultationModal.classList.add('active');
+        });
+
+        // Testimonial slider
+        function showTestimonial(index) {
+            testimonialSlides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            testimonialSlides[index].classList.add('active');
+        }
+
+        prevTestimonial.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        nextTestimonial.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Form submissions
+        consultationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for requesting a consultation. Our team will contact you shortly to confirm your appointment.');
+            consultationModal.classList.remove('active');
+            consultationForm.reset();
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message. Our team will get back to you soon.');
+            contactForm.reset();
+        });
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            newsletterPopup.classList.remove('active');
+            newsletterForm.reset();
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === consultationModal) {
+                consultationModal.classList.remove('active');
+            }
+            if (e.target === newsletterPopup) {
+                newsletterPopup.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !href.startsWith('#consultation')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 70;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

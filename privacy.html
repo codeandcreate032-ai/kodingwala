@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - KodingWala | DPDP Act 2023 Compliant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #0a2463;
+            --secondary-color: #3e92cc;
+            --accent-color: #04B59E;
+            --light-bg: #f8f9fa;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .back-button-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .back-button {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(10, 36, 99, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .back-button:hover::before {
+            left: 100%;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 36, 99, 0.4);
+            color: white;
+        }
+        
+        .back-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .back-button i {
+            font-size: 18px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(-3px);
+            }
+            60% {
+                transform: translateX(-1px);
+            }
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            margin-top: 80px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .rights-box {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .rights-box:hover {
+            background-color: rgba(40, 167, 69, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .rights-box h4 {
+            color: var(--success-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .grievance-box {
+            background-color: rgba(3, 146, 144, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .grievance-box:hover {
+            background-color: rgba(3, 146, 144, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .grievance-box h4 {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .warning-box {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--danger-color);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .warning-box:hover {
+            background-color: rgba(220, 53, 69, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .warning-box h4 {
+            color: var(--danger-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1));
+            transform: translateX(100px);
+            transition: transform 0.6s ease;
+        }
+        
+        .card:hover .card-header::after {
+            transform: translateX(0);
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .consent-notice {
+            background-color: var(--light-bg);
+            border: 1px solid #ddd;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .consent-notice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--warning-color);
+        }
+        
+        .consent-notice h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .language-tabs {
+            margin-bottom: 1.5rem;
+        }
+        
+        .language-tabs .nav-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .language-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .language-tabs .nav-link:hover {
+            background-color: rgba(10, 36, 99, 0.1);
+        }
+        
+        .tab-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #ddd;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(4, 181, 158, 0.3);
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background: #03a090;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(4, 181, 158, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header-gradient {
+                padding: 2rem 0;
+                margin-top: 70px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .back-button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .back-button span {
+                display: none;
+            }
+            
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <button id="backButton" class="back-button" onclick="goBackToIndex()">
+            <i class="bi bi-arrow-left"></i>
+            <span>Back to Home</span>
+        </button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <header class="header-gradient">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 fw-bold">KodingWala Privacy Policy</h1>
+                    <p class="lead">Fully Compliant with DPDP Act 2023, IT Act 2000 & SPDI Rules 2011</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="badge bg-success p-3 mb-2">
+                        <i class="bi bi-shield-check-fill me-2"></i>DPDP Compliant
+                    </div>
+                    <div class="text-white">
+                        <small><i class="bi bi-calendar3 me-1"></i>Effective: December 29, 2025</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="consent-notice">
+            <h4><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>IMPORTANT CONSENT NOTICE</h4>
+            <p>As per Section 6 of the DPDP Act 2023, KodingWala requires your <strong>FREE, SPECIFIC, INFORMED, UNCONDITIONAL</strong> consent before processing any personal data. By submitting any form on our website, you acknowledge that:</p>
+            <ul>
+                <li>You have read and understood this Privacy Policy</li>
+                <li>You consent to the specific processing purposes outlined below</li>
+                <li>You understand your rights as a Data Principal under the DPDP Act 2023</li>
+                <li>You may withdraw consent at any time without penalty</li>
+            </ul>
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="consentCheck">
+                <label class="form-check-label" for="consentCheck">
+                    <strong>I have read and agree to the terms of this Privacy Policy</strong>
+                </label>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-book me-2"></i>Legal Framework
+                    </div>
+                    <div class="card-body">
+                        <p>This Privacy Policy is governed by and complies with:</p>
+                        <ul>
+                            <li><strong>The Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> - Ministry of Electronics and Information Technology, Government of India</li>
+                            <li><strong>Information Technology Act, 2000</strong> - Section 43A (Compensation for failure to protect data)</li>
+                            <li><strong>Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011</strong></li>
+                            <li><strong>Indian Contract Act, 1872</strong> - For valid consent</li>
+                        </ul>
+                        <p>KodingWala is a <strong>Data Fiduciary</strong> under the DPDP Act 2023 and is committed to protecting your personal data in accordance with Indian laws.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-translate me-2"></i>Eighth Schedule Language Support
+                    </div>
+                    <div class="card-body">
+                        <p>As per the DPDP Act 2023, this Privacy Policy is available in the following languages:</p>
+                        
+                        <ul class="nav nav-tabs language-tabs" id="languageTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="english-tab" data-bs-toggle="tab" data-bs-target="#english" type="button" role="tab" aria-controls="english" aria-selected="true">English</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="hindi-tab" data-bs-toggle="tab" data-bs-target="#hindi" type="button" role="tab" aria-controls="hindi" aria-selected="false">हिन्दी</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="marathi-tab" data-bs-toggle="tab" data-bs-target="#marathi" type="button" role="tab" aria-controls="marathi" aria-selected="false">मराठी</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content" id="languageTabContent">
+                            <div class="tab-pane fade show active" id="english" role="tabpanel" aria-labelledby="english-tab">
+                                <p>This Privacy Policy governs the collection, processing, storage, and sharing of your personal data by KodingWala in accordance with the DPDP Act 2023.</p>
+                            </div>
+                            <div class="tab-pane fade" id="hindi" role="tabpanel" aria-labelledby="hindi-tab">
+                                <p>यह गोपनीयता नीति डीपीडीपी अधिनियम 2023 के अनुसार कोडिंगवाला द्वारा आपके व्यक्तिगत डेटा के संग्रह, प्रसंस्करण, भंडारण और साझाकरण को नियंत्रित करती है।</p>
+                            </div>
+                            <div class="tab-pane fade" id="marathi" role="tabpanel" aria-labelledby="marathi-tab">
+                                <p>ही गोपनीयता धोरण DPDP अधिनियम २०२३ अनुसार कोडिंगवाला द्वारे आपल्या वैयक्तिक डेटाचे संकलन, प्रक्रिया, साठवणूक आणि सामायिकरण नियंत्रित करते.</p>
+                            </div>
+                        </div>
+                        
+                        <p class="mt-3">For additional regional languages (Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Tamil, Telugu, Assamese, Kashmiri, Nepali, Sanskrit), please contact our Grievance Officer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Data Collection & Processing</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-database me-2"></i>What Data We Collect
+                    </div>
+                    <div class="card-body">
+                        <p>KodingWala collects only the following personal data through our contact forms:</p>
+                        <ul>
+                            <li><strong>Name:</strong> To address you properly in communications</li>
+                            <li><strong>Email Address:</strong> To respond to your inquiries and send project updates</li>
+                            <li><strong>Phone Number:</strong> For urgent project-related communications (with your consent)</li>
+                            <li><strong>Project Details:</strong> Information about your web development requirements</li>
+                        </ul>
+                        
+                        <div class="warning-box">
+                            <h4><i class="bi bi-shield-exclamation me-2"></i>IMPORTANT: NO SENSITIVE DATA</h4>
+                            <p>KodingWala <strong>NEVER</strong> collects, processes, or stores any Sensitive Personal Data as defined under the DPDP Act 2023, including:</p>
+                            <ul>
+                                <li>Health data</li>
+                                <li>Biometric data</li>
+                                <li>Genetic data</li>
+                                <li>Caste or tribal data</li>
+                                <li>Religious or political beliefs</li>
+                                <li>Sexual orientation</li>
+                            </ul>
+                        </div>
+                        
+                        <p><strong>Processing Principles (Section 5, DPDP Act 2023):</strong></p>
+                        <ul>
+                            <li><strong>Purpose Limitation:</strong> We process your data only for specific, explicit, and legitimate purposes related to your web development project</li>
+                            <li><strong>Data Minimization:</strong> We collect only data that is necessary for the stated purpose</li>
+                            <li><strong>Accuracy:</strong> We take reasonable steps to ensure your personal data is accurate and up-to-date</li>
+                            <li><strong>Storage Limitation:</strong> Your data is stored only for 30 days after project completion, unless otherwise required by law</li>
+                            <li><strong>Security:</strong> We implement security measures equivalent to ISO 27001 standards to protect your data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rights-box">
+            <h4><i class="bi bi-shield-check me-2"></i>YOUR RIGHTS AS A DATA PRINCIPAL (SECTIONS 11-13, DPDP ACT 2023)</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-eye me-2"></i>Right to Access</h5>
+                    <p>You have the right to obtain a summary of your personal data being processed by KodingWala, including the categories of data and recipients.</p>
+                    
+                    <h5><i class="bi bi-pencil me-2"></i>Right to Correction</h5>
+                    <p>You can request correction of inaccurate or incomplete personal data. We will complete corrections within 72 hours.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="bi bi-trash me-2"></i>Right to Erasure</h5>
+                    <p>You can request <strong>IMMEDIATE ERASURE</strong> of your personal data. We will comply within 72 hours, except where retention is required by law.</p>
+                    
+                    <h5><i class="bi bi-x-circle me-2"></i>Right to Withdraw Consent</h5>
+                    <p>You can withdraw consent at any time. Upon withdrawal, we will cease processing your data for the specified purpose.</p>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <h5><i class="bi bi-person-plus me-2"></i>Right to Nominate</h5>
+                    <p>You have the right to nominate another individual to exercise your rights in the event of your death or incapacity.</p>
+                </div>
+            </div>
+            <p class="mb-0"><strong>To exercise any of these rights, contact our Grievance Officer below.</strong></p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Third-Party Data Sharing</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-people me-2"></i>Data Sharing Practices
+                    </div>
+                    <div class="card-body">
+                        <p>KodingWala may share your personal data with the following categories of data processors:</p>
+                        <ul>
+                            <li><strong>Hosting Providers:</strong> Hostinger/Render for website hosting services</li>
+                            <li><strong>Analytics:</strong> Google Analytics with anonymized data (no personal identifiers)</li>
+                        </ul>
+                        
+                        <p><strong>Important:</strong></p>
+                        <ul>
+                            <li>We <strong>NEVER</strong> sell your personal data to third parties for marketing purposes</li>
+                            <li>We <strong>NEVER</strong> transfer data outside India without adequate safeguards</li>
+                            <li>All third-party processors are contractually bound to protect your data in accordance with DPDP Act 2023</li>
+                            <li>We conduct due diligence before engaging any data processor</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Cookies & Tracking</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-cookie me-2"></i>Cookie Policy
+                    </div>
+                    <div class="card-body">
+                        <p>KodingWala's website uses minimal tracking technologies:</p>
+                        <ul>
+                            <li><strong>NO cookies</strong> are used without your explicit consent</li>
+                            <li><strong>NO tracking pixels</strong> are implemented without your explicit consent</li>
+                            <li><strong>Google Analytics</strong> is implemented with anonymized data collection (no personal identifiers)</li>
+                        </ul>
+                        
+                        <p>You can control or disable cookies through your browser settings. Disabling cookies may affect some functionality of our website.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grievance-box">
+            <h4><i class="bi bi-person-badge me-2"></i>GRIEVANCE OFFICER & DATA PROTECTION OFFICER</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Name:</strong> Mohith Kumar</p>
+                    <p><strong>Designation:</strong> Grievance Officer & Data Protection Officer</p>
+                    <p><strong>Organization:</strong> KodingWala</p>
+                    <p><strong>Address:</strong> Sangli, Maharashtra, India</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Email:</strong> <a href="mailto:[your-email@domain.com]">[your-email@domain.com]</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:[your-number]">[your-number]</a></p>
+                    <p><strong>Response Time:</strong> Within 48 hours of receipt</p>
+                </div>
+            </div>
+            <p class="mb-0"><strong>For any grievances related to your personal data or to exercise your rights under the DPDP Act 2023, please contact our Grievance Officer.</strong></p>
+        </div>
+
+        <div class="warning-box">
+            <h4><i class="bi bi-exclamation-triangle-fill me-2"></i>DATA BREACH NOTIFICATION</h4>
+            <p>In the unlikely event of a data breach:</p>
+            <ul>
+                <li>KodingWala will notify the Data Protection Board of India within <strong>72 hours</strong> of becoming aware of the breach</li>
+                <li>Affected Data Principals will be notified without undue delay</li>
+                <li>We will implement remedial measures immediately</li>
+                <li>We will document all breaches and our response</li>
+            </ul>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Prohibited Practices</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-shield-x me-2"></i>What We Never Do
+                    </div>
+                    <div class="card-body">
+                        <p>KodingWala strictly prohibits the following practices as per the DPDP Act 2023:</p>
+                        <ul>
+                            <li><strong>Dark Patterns:</strong> We do not use deceptive user interfaces to manipulate your choices</li>
+                            <li><strong>Tracking Children:</strong> We do not knowingly collect data from persons below 18 years of age</li>
+                            <li><strong>Cross-Border Transfers:</strong> We do not transfer personal data outside India without adequate safeguards</li>
+                            <li><strong>Excessive Data Collection:</strong> We do not collect more data than necessary for the stated purpose</li>
+                            <li><strong>Unnecessary Retention:</strong> We do not retain personal data beyond the specified period (30 days post-project)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Penalties & Legal Consequences</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-exclamation-octagon me-2"></i>Legal Consequences
+                    </div>
+                    <div class="card-body">
+                        <p>Failure to comply with the DPDP Act 2023 may result in:</p>
+                        <ul>
+                            <li><strong>Penalty up to ₹250 Crore</strong> for significant breaches (Section 33)</li>
+                            <li><strong>Compensation under IT Act 2000, Section 43A</strong> for failure to protect data</li>
+                            <li><strong>Criminal proceedings</strong> for non-compliance with Data Protection Board directions</li>
+                            <li><strong>Class action suits</strong> by affected Data Principals</li>
+                        </ul>
+                        
+                        <p>KodingWala is committed to full compliance with all provisions of the DPDP Act 2023 and related regulations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Changes to This Privacy Policy</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Policy Updates
+                    </div>
+                    <div class="card-body">
+                        <p>KodingWala may update this Privacy Policy from time to time to reflect changes in our practices or applicable law. Any material changes will be:</p>
+                        <ul>
+                            <li>Posted on this page with an updated effective date</li>
+                            <li>Communicated to you via email if you have provided contact information</li>
+                            <li>Highlighted on our website homepage for at least 30 days</li>
+                        </ul>
+                        
+                        <p>Your continued use of our services after any changes constitutes acceptance of the updated Privacy Policy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <h2 class="section-title">Contact Information</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-envelope me-2"></i>Get in Touch
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Business Name:</strong> KodingWala</p>
+                                <p><strong>Address:</strong> Sangli, Maharashtra, India</p>
+                                <p><strong>Email:</strong> <a href="mailto:[your-email@domain.com]">[your-email@domain.com]</a></p>
+                                <p><strong>Phone:</strong> <a href="tel:[your-number]">[your-number]</a></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Grievance Officer:</strong> Mohith Kumar</p>
+                                <p><strong>Data Protection Officer:</strong> Mohith Kumar</p>
+                                <p><strong>Website:</strong> <a href="#">www.kodingwala.com</a></p>
+                            </div>
+                        </div>
+                        
+                        <p class="mt-3">For any questions, concerns, or requests related to this Privacy Policy or your personal data, please contact our Grievance Officer using the information above.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>KodingWala</h5>
+                    <p>Professional Web Development Services</p>
+                    <p>Sangli, Maharashtra, India</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2025 KodingWala. All rights reserved.</p>
+                    <p class="mb-0">Privacy Policy | Terms of Service</p>
+                    <p class="mb-0">Effective Date: December 29, 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to go back to index.html footer section
+        function goBackToIndex() {
+            // Store current page info in localStorage
+            localStorage.setItem('kodingwala_returningFrom', 'privacy');
+            localStorage.setItem('kodingwala_privacyScrollPosition', window.scrollY.toString());
+            
+            // Navigate to index.html with hash to footer
+            window.location.href = 'index.html#footer';
+        }
+        
+        // Smooth scroll to top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Add smooth scrolling to internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add print functionality
+        function printPrivacyPolicy() {
+            window.print();
+        }
+        
+        // Add consent checkbox validation for forms
+        document.getElementById('consentCheck').addEventListener('change', function() {
+            if (this.checked) {
+                console.log('Consent given');
+            } else {
+                console.log('Consent withdrawn');
+            }
+        });
+        
+        // Add animation to cards on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            // ESC key to go back
+            if (e.key === 'Escape') {
+                goBackToIndex();
+            }
+        });
+        
+        // Add page visibility tracking
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                localStorage.setItem('kodingwala_privacyLastVisit', Date.now().toString());
+            }
+        });
+    </script>
+</body>
+</html>

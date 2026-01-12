@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendy Threads Fashion - Premium Fashion Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tendystyles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Trendy <span>Threads</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Sale</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Summer Collection 2023</h2>
+                <p>Discover the latest trends in fashion with our exclusive summer collection</p>
+                <button class="btn">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://picsum.photos/seed/women/400/300.jpg" alt="Women's Fashion">
+                    <div class="category-info">
+                        <h3>Women</h3>
+                        <p>125 Products</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://picsum.photos/seed/men/400/300.jpg" alt="Men's Fashion">
+                    <div class="category-info">
+                        <h3>Men</h3>
+                        <p>98 Products</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://picsum.photos/seed/accessories/400/300.jpg" alt="Accessories">
+                    <div class="category-info">
+                        <h3>Accessories</h3>
+                        <p>76 Products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/dress1/500/600.jpg" alt="Floral Summer Dress">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="1" data-name="Floral Summer Dress" data-price="89.99">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <span class="sale-badge">-20%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Floral Summer Dress</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$89.99</span>
+                            <span class="original-price">$112.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/shirt1/500/600.jpg" alt="Classic Oxford Shirt">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="2" data-name="Classic Oxford Shirt" data-price="65.99">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Classic Oxford Shirt</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$65.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/jeans1/500/600.jpg" alt="Slim Fit Denim Jeans">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="3" data-name="Slim Fit Denim Jeans" data-price="79.99">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <span class="new-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Slim Fit Denim Jeans</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$79.99</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/bag1/500/600.jpg" alt="Leather Tote Bag">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="4" data-name="Leather Tote Bag" data-price="120.00">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Leather Tote Bag</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$120.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/jacket1/500/600.jpg" alt="Denim Jacket">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="5" data-name="Denim Jacket" data-price="95.00">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <span class="sale-badge">-15%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Denim Jacket</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$95.00</span>
+                            <span class="original-price">$112.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://picsum.photos/seed/sneakers1/500/600.jpg" alt="Canvas Sneakers">
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="6" data-name="Canvas Sneakers" data-price="55.99">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="quick-view"><i class="fas fa-eye"></i></button>
+                            <button class="wishlist"><i class="far fa-heart"></i></button>
+                        </div>
+                        <span class="new-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Canvas Sneakers</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="price">
+                            <span class="current-price">$55.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more">
+                <button class="btn">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get the latest updates on new products and upcoming sales</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button class="btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <h1>Trendy <span>Threads</span></h1>
+                        <p>Your premium fashion destination for the latest trends and styles.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8901</li>
+                        <li><i class="fas fa-envelope"></i> info@trendythreads.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Trendy Threads Fashion. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

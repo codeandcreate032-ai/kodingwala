@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Garden Restaurant - Experience the True Taste of Spices</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #f39c12;
+            --accent-color: #e67e22;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://picsum.photos/seed/spicegarden/1920/1080.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Home Page - Specials Section */
+        .specials {
+            background: var(--light-color);
+        }
+
+        .specials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .special-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .special-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .special-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .special-card-content {
+            padding: 1.5rem;
+        }
+
+        .special-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            padding: 1rem;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .chef-profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .chef-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .chef-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .chef-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 5px solid var(--light-color);
+        }
+
+        .chef-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .chef-card .position {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* Menu Page */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-category-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .menu-category-btn.active,
+        .menu-category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .menu-item-description {
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag-spicy {
+            background: #ffebee;
+            color: #e53935;
+        }
+
+        .tag-vegetarian {
+            background: #e8f5e9;
+            color: #43a047;
+        }
+
+        .tag-specialty {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .menu-actions {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Gallery Page */
+        .gallery-container {
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 10px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-form {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-color);
+        }
+
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-content::before,
+        .testimonial-content::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary-color);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-content::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .testimonial-content::after {
+            bottom: -40px;
+            right: -20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .testimonial-author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-btn:hover {
+            background: var(--accent-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* Newsletter Popup */
+        .newsletter-popup {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .newsletter-popup .modal-header {
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .newsletter-popup i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-popup p {
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+        }
+
+        /* Lightbox for Gallery */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-prev {
+            left: -70px;
+        }
+
+        .lightbox-next {
+            right: -70px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+            }
+
+            nav ul li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .menu-item-image {
+                height: 150px;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .gallery-item {
+                height: 150px;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+
+        .py-1 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-2 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-3 { padding-top: 3rem; padding-bottom: 3rem; }
+/* Sticky Back Button Styles */
+.sticky-back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 9999; /* Very high z-index to be above everything */
+  background: var(--deep-navy);
+  color: var(--clean-white);
+  border: 2px solid var(--vivid-green);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  overflow: visible; /* Changed from hidden to visible */
+}
+
+.sticky-back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border-color: var(--sun-yellow);
+  background: var(--vivid-green);
+}
+
+.sticky-back-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.arrow-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+  color: var(--clean-white);
+  position: relative; /* Added for better stacking */
+  z-index: 1; /* Ensure arrow is above button */
+}
+
+.sticky-back-button:hover .arrow-icon {
+  transform: translateX(-4px);
+}
+
+/* Arrow animation on click */
+.sticky-back-button.clicked .arrow-icon {
+  animation: arrowBounce 0.6s ease;
+}
+
+@keyframes arrowBounce {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-8px); }
+  60% { transform: translateX(0); }
+  90% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Ripple effect */
+.sticky-back-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  z-index: 0; /* Behind the arrow */
+}
+
+.sticky-back-button:active::before {
+  width: 100px;
+  height: 100px;
+}
+
+/* Glow effect on hover */
+.sticky-back-button:hover {
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(76, 201, 240, 0.3);
+}
+
+/* Pulse animation for attention */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 201, 240, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(76, 201, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 201, 240, 0); }
+}
+
+.sticky-back-button.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Force above all elements */
+.sticky-back-button {
+  transform: translateZ(0); /* Create new stacking context */
+  will-change: transform; /* Optimize for animations */
+}
+
+/* Alternative position if needed */
+@media (max-width: 768px) {
+  .sticky-back-button {
+    top: 80px; /* Position below mobile navigation */
+    left: 15px;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .arrow-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+<!-- Sticky Back Button -->
+<button class="sticky-back-button" id="stickyBackButton" onclick="goBack()">
+  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M19 12H5M5 12L12 5M5 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-pepper-hot"></i>
+                    <span>Spice Garden</span>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#menu" class="nav-link">Menu</a></li>
+                        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Experience the True Taste of Spices</h1>
+                    <p>Authentic flavors, fresh ingredients, and unforgettable dining experiences</p>
+                    <a href="#reservation" class="btn">Reserve Your Table</a>
+                </div>
+            </div>
+
+            <!-- Daily Specials Section -->
+            <section class="specials">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Daily Specials</h2>
+                        <p>Discover our chef's curated selection of today's finest dishes</p>
+                    </div>
+                    <div class="specials-grid">
+                        <div class="special-card">
+                            <img src="https://picsum.photos/seed/spicegarden1/400/300.jpg" alt="Special Dish 1">
+                            <div class="special-card-content">
+                                <h3>Spicy Lamb Curry</h3>
+                                <p>Tender lamb slow-cooked with aromatic spices and herbs</p>
+                                <div class="price">$18.99</div>
+                            </div>
+                        </div>
+                        <div class="special-card">
+                            <img src="https://picsum.photos/seed/spicegarden2/400/300.jpg" alt="Special Dish 2">
+                            <div class="special-card-content">
+                                <h3>Vegetable Biryani</h3>
+                                <p>Fragrant basmati rice with mixed vegetables and exotic spices</p>
+                                <div class="price">$14.99</div>
+                            </div>
+                        </div>
+                        <div class="special-card">
+                            <img src="https://picsum.photos/seed/spicegarden3/400/300.jpg" alt="Special Dish 3">
+                            <div class="special-card-content">
+                                <h3>Mango Chicken</h3>
+                                <p>Sweet and savory chicken curry with fresh mango chunks</p>
+                                <div class="price">$16.99</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chef's Recommendation Section -->
+            <section>
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Chef's Recommendation</h2>
+                        <p>Our chef's personal favorites, crafted with passion and expertise</p>
+                    </div>
+                    <div class="specials-grid">
+                        <div class="special-card">
+                            <img src="https://picsum.photos/seed/spicegarden4/400/300.jpg" alt="Chef's Special 1">
+                            <div class="special-card-content">
+                                <h3>Royal Thali</h3>
+                                <p>A complete meal with a variety of our signature dishes</p>
+                                <div class="price">$24.99</div>
+                            </div>
+                        </div>
+                        <div class="special-card">
+                            <img src="https://picsum.photos/seed/spicegarden5/400/300.jpg" alt="Chef's Special 2">
+                            <div class="special-card-content">
+                                <h3>Tandoori Platter</h3>
+                                <p>Assorted grilled meats and vegetables with special marinades</p>
+                                <div class="price">$22.99</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>What Our Customers Say</h2>
+                        <p>Real experiences from our valued guests</p>
+                    </div>
+                    <div class="testimonial-slider">
+                        <div class="testimonial-slide active">
+                            <div class="testimonial-content">
+                                The food at Spice Garden is absolutely phenomenal! The flavors are authentic and the service is exceptional. I've been coming here for years and it never disappoints.
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/customer1/100/100.jpg" alt="Customer 1">
+                                <div class="testimonial-author-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Regular Customer</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                I hosted my anniversary dinner at Spice Garden and it was perfect! The staff went above and beyond to make our evening special. The chef even created a custom dessert for us.
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/customer2/100/100.jpg" alt="Customer 2">
+                                <div class="testimonial-author-info">
+                                    <h4>Michael Chen</h4>
+                                    <p>Special Occasion Guest</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                As someone who loves spicy food, Spice Garden is my go-to restaurant. The spice levels are perfect and the variety of dishes is impressive. Highly recommend the lamb vindaloo!
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="https://picsum.photos/seed/customer3/100/100.jpg" alt="Customer 3">
+                                <div class="testimonial-author-info">
+                                    <h4>Alex Rodriguez</h4>
+                                    <p>Food Enthusiast</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-controls">
+                            <button class="testimonial-btn" id="prevTestimonial">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="testimonial-btn" id="nextTestimonial">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Story</h2>
+                    <p>Discover the journey behind Spice Garden Restaurant</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>A Passion for Authentic Flavors</h3>
+                        <p>Spice Garden Restaurant was founded in 2010 by Chef Raj Patel with a simple mission: to bring the authentic flavors of Indian cuisine to our community. What started as a small family-run establishment has grown into a beloved dining destination known for its commitment to quality, tradition, and innovation.</p>
+                        <p>Our culinary philosophy is rooted in the belief that great food comes from the finest ingredients and time-honored cooking techniques. We source our spices directly from India, ensuring that every dish carries the authentic taste and aroma that defines Indian cuisine.</p>
+                        <p>At Spice Garden, we're not just serving food; we're sharing a piece of our heritage. Each dish tells a story of regional traditions, family recipes passed down through generations, and the vibrant tapestry of Indian culture.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://picsum.photos/seed/about/600/400.jpg" alt="Spice Garden Restaurant">
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="section-title">
+                        <h2>Our Mission</h2>
+                    </div>
+                    <p>Our mission is to provide an exceptional dining experience that celebrates the rich diversity of Indian cuisine. We strive to create a warm, welcoming atmosphere where guests can enjoy authentic flavors, discover new dishes, and create lasting memories with family and friends.</p>
+                </div>
+
+                <div class="mt-3">
+                    <div class="section-title">
+                        <h2>Awards & Recognition</h2>
+                    </div>
+                    <div class="specials-grid">
+                        <div class="special-card">
+                            <div class="special-card-content text-center">
+                                <i class="fas fa-award" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                                <h3>Best Indian Restaurant</h3>
+                                <p>Culinary Excellence Awards 2022</p>
+                            </div>
+                        </div>
+                        <div class="special-card">
+                            <div class="special-card-content text-center">
+                                <i class="fas fa-star" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                                <h3>5-Star Rating</h3>
+                                <p>Food Critics Association 2021</p>
+                            </div>
+                        </div>
+                        <div class="special-card">
+                            <div class="special-card-content text-center">
+                                <i class="fas fa-heart" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                                <h3>Community Favorite</h3>
+                                <p>Local Choice Awards 2020-2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="section-title">
+                        <h2>Meet Our Chefs</h2>
+                    </div>
+                    <div class="chef-profiles">
+                        <div class="chef-card">
+                            <img src="https://picsum.photos/seed/chef1/300/300.jpg" alt="Chef Raj Patel">
+                            <h3>Raj Patel</h3>
+                            <div class="position">Executive Chef & Founder</div>
+                            <p>With over 25 years of culinary experience, Chef Raj brings authentic Indian flavors to every dish. His expertise lies in traditional North Indian cuisine with a modern twist.</p>
+                        </div>
+                        <div class="chef-card">
+                            <img src="https://picsum.photos/seed/chef2/300/300.jpg" alt="Chef Priya Sharma">
+                            <h3>Priya Sharma</h3>
+                            <div class="position">Head Chef</div>
+                            <p>Chef Priya specializes in South Indian delicacies and vegetarian cuisine. Her innovative approach to traditional recipes has earned her recognition in the culinary world.</p>
+                        </div>
+                        <div class="chef-card">
+                            <img src="https://picsum.photos/seed/chef3/300/300.jpg" alt="Chef Vikram Singh">
+                            <h3>Vikram Singh</h3>
+                            <div class="position">Pastry Chef</div>
+                            <p>Chef Vikram creates exquisite Indian desserts that blend traditional techniques with contemporary presentation. His creations are the perfect ending to any meal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Page -->
+        <section id="menu" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Menu</h2>
+                    <p>Explore our wide selection of authentic Indian dishes</p>
+                </div>
+
+                <div class="menu-categories">
+                    <button class="menu-category-btn active" data-category="all">All Items</button>
+                    <button class="menu-category-btn" data-category="starters">Starters</button>
+                    <button class="menu-category-btn" data-category="main">Main Course</button>
+                    <button class="menu-category-btn" data-category="desserts">Desserts</button>
+                    <button class="menu-category-btn" data-category="beverages">Beverages</button>
+                </div>
+
+                <div class="menu-items">
+                    <!-- Starters -->
+                    <div class="menu-item" data-category="starters">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu1/400/300.jpg" alt="Samosas">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Samosas</div>
+                                <div class="menu-item-price">$6.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Crispy pastry filled with spiced potatoes and peas, served with tamarind chutney
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="starters">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu2/400/300.jpg" alt="Chicken Tikka">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Chicken Tikka</div>
+                                <div class="menu-item-price">$9.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Marinated chicken pieces grilled in a clay oven, served with mint chutney
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-spicy">Spicy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="starters">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu3/400/300.jpg" alt="Paneer Pakora">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Paneer Pakora</div>
+                                <div class="menu-item-price">$8.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Cottage cheese cubes dipped in gram flour batter and deep-fried to perfection
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Course -->
+                    <div class="menu-item" data-category="main">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu4/400/300.jpg" alt="Butter Chicken">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Butter Chicken</div>
+                                <div class="menu-item-price">$16.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Tender chicken in a creamy tomato-based sauce with aromatic spices
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-specialty">Chef's Special</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="main">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu5/400/300.jpg" alt="Lamb Vindaloo">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Lamb Vindaloo</div>
+                                <div class="menu-item-price">$18.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Spicy Goan curry with tender lamb chunks in a vinegar-based sauce
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-spicy">Very Spicy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="main">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu6/400/300.jpg" alt="Palak Paneer">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Palak Paneer</div>
+                                <div class="menu-item-price">$14.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Cottage cheese cubes in a creamy spinach gravy with aromatic spices
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="main">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu7/400/300.jpg" alt="Biryani">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Chicken Biryani</div>
+                                <div class="menu-item-price">$16.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Fragrant basmati rice with marinated chicken, herbs, and exotic spices
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-specialty">Chef's Special</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desserts -->
+                    <div class="menu-item" data-category="desserts">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu8/400/300.jpg" alt="Gulab Jamun">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Gulab Jamun</div>
+                                <div class="menu-item-price">$6.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Soft milk dumplings soaked in rose-flavored sugar syrup
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="desserts">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu9/400/300.jpg" alt="Rasmalai">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Rasmalai</div>
+                                <div class="menu-item-price">$7.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Soft cottage cheese patties in sweetened, cardamom-flavored milk
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverages -->
+                    <div class="menu-item" data-category="beverages">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu10/400/300.jpg" alt="Mango Lassi">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Mango Lassi</div>
+                                <div class="menu-item-price">$4.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Refreshing yogurt drink with sweet mango pulp and a hint of cardamom
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="beverages">
+                        <div class="menu-item-image">
+                            <img src="https://picsum.photos/seed/menu11/400/300.jpg" alt="Masala Chai">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <div class="menu-item-title">Masala Chai</div>
+                                <div class="menu-item-price">$3.99</div>
+                            </div>
+                            <div class="menu-item-description">
+                                Traditional Indian tea with aromatic spices and milk
+                            </div>
+                            <div class="menu-item-tags">
+                                <span class="tag tag-vegetarian">Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-actions">
+                    <button class="btn" id="downloadMenuBtn">
+                        <i class="fas fa-download"></i> Download Full Menu
+                    </button>
+                    <button class="btn btn-outline" id="orderOnlineBtn">
+                        <i class="fas fa-shopping-cart"></i> Order Online
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="gallery" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Gallery</h2>
+                    <p>Take a visual tour of our restaurant, dishes, and events</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery1/400/400.jpg" alt="Restaurant Interior">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery2/400/400.jpg" alt="Plated Dish">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery3/400/400.jpg" alt="Chef Cooking">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery4/400/400.jpg" alt="Dining Area">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery5/400/400.jpg" alt="Special Event">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery6/400/400.jpg" alt="Happy Guests">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery7/400/400.jpg" alt="Bar Area">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery8/400/400.jpg" alt="Dessert Platter">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>We'd love to hear from you. Get in touch with us for reservations, inquiries, or feedback.</p>
+                </div>
+
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Spice Street, Culinary District<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>(123) 456-7890</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@spicegarden.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 11:00 AM - 10:00 PM<br>Saturday - Sunday: 10:00 AM - 11:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095919355!2d-74.00425878459418!3d40.74844037933028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1657254875085!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Spice Garden</h3>
+                    <p>Experience the authentic flavors of India at Spice Garden Restaurant. We bring you traditional recipes with a modern twist, using the finest ingredients and aromatic spices.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li>Monday - Friday: 11:00 AM - 10:00 PM</li>
+                        <li>Saturday: 10:00 AM - 11:00 PM</li>
+                        <li>Sunday: 10:00 AM - 11:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Spice Street, New York, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@spicegarden.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Spice Garden Restaurant. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reserve Your Table</h2>
+                <button class="modal-close" id="closeReservationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label for="res-name">Your Name</label>
+                        <input type="text" id="res-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-email">Email</label>
+                        <input type="email" id="res-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-phone">Phone</label>
+                        <input type="tel" id="res-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-date">Date</label>
+                        <input type="date" id="res-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-time">Time</label>
+                        <input type="time" id="res-time" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-guests">Number of Guests</label>
+                        <select id="res-guests" class="form-control" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="7+">7+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-special">Special Requests</label>
+                        <textarea id="res-special" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Reserve Table</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Popup -->
+    <div class="modal" id="newsletterPopup">
+        <div class="modal-content newsletter-popup">
+            <div class="modal-header">
+                <button class="modal-close" id="closeNewsletterPopup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-envelope-open-text"></i>
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get exclusive offers, be the first to know about new dishes, and receive special discounts!</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="form-control" placeholder="Your email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Gallery -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="lightbox-prev" id="lightboxPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-next" id="lightboxNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <img src="" alt="Gallery Image" id="lightboxImage">
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const reservationModal = document.getElementById('reservationModal');
+        const closeReservationModal = document.getElementById('closeReservationModal');
+        const newsletterPopup = document.getElementById('newsletterPopup');
+        const closeNewsletterPopup = document.getElementById('closeNewsletterPopup');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const menuCategoryBtns = document.querySelectorAll('.menu-category-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const prevTestimonial = document.getElementById('prevTestimonial');
+        const nextTestimonial = document.getElementById('nextTestimonial');
+        const reservationForm = document.getElementById('reservationForm');
+        const contactForm = document.getElementById('contactForm');
+        const newsletterForm = document.getElementById('newsletterForm');
+        const downloadMenuBtn = document.getElementById('downloadMenuBtn');
+        const orderOnlineBtn = document.getElementById('orderOnlineBtn');
+
+        // Current page tracking
+        let currentPage = 'home';
+        let currentTestimonial = 0;
+        let currentLightboxImage = 0;
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show only home page initially
+            showPage('home');
+            
+            // Show newsletter popup after 5 seconds
+            setTimeout(() => {
+                newsletterPopup.classList.add('active');
+            }, 5000);
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('href').substring(1);
+                showPage(targetPage);
+                
+                // Close mobile menu if open
+                nav.classList.remove('active');
+            });
+        });
+
+        // Show page function
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${pageId}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Reservation modal
+        document.querySelectorAll('a[href="#reservation"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                reservationModal.classList.add('active');
+            });
+        });
+
+        closeReservationModal.addEventListener('click', () => {
+            reservationModal.classList.remove('active');
+        });
+
+        // Newsletter popup
+        closeNewsletterPopup.addEventListener('click', () => {
+            newsletterPopup.classList.remove('active');
+        });
+
+        // Gallery lightbox
+        galleryImages.forEach((img, index) => {
+            img.addEventListener('click', () => {
+                currentLightboxImage = index;
+                updateLightbox();
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightboxPrev.addEventListener('click', () => {
+            currentLightboxImage = (currentLightboxImage - 1 + galleryImages.length) % galleryImages.length;
+            updateLightbox();
+        });
+
+        lightboxNext.addEventListener('click', () => {
+            currentLightboxImage = (currentLightboxImage + 1) % galleryImages.length;
+            updateLightbox();
+        });
+
+        function updateLightbox() {
+            lightboxImage.src = galleryImages[currentLightboxImage].src;
+            lightboxImage.alt = galleryImages[currentLightboxImage].alt;
+        }
+
+        // Menu category filtering
+        menuCategoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                menuCategoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter menu items
+                const category = btn.getAttribute('data-category');
+                menuItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Testimonial slider
+        function showTestimonial(index) {
+            testimonialSlides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            testimonialSlides[index].classList.add('active');
+        }
+
+        prevTestimonial.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        nextTestimonial.addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Form submissions
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your reservation! We will contact you shortly to confirm.');
+            reservationModal.classList.remove('active');
+            reservationForm.reset();
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        });
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            newsletterPopup.classList.remove('active');
+            newsletterForm.reset();
+        });
+
+        // Download menu button
+        downloadMenuBtn.addEventListener('click', () => {
+            alert('Menu download would start here. In a real implementation, this would trigger a PDF download.');
+        });
+
+        // Order online button
+        orderOnlineBtn.addEventListener('click', () => {
+            alert('You would be redirected to our online ordering system. In a real implementation, this would link to an ordering platform.');
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === reservationModal) {
+                reservationModal.classList.remove('active');
+            }
+            if (e.target === newsletterPopup) {
+                newsletterPopup.classList.remove('active');
+            }
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !href.startsWith('#reservation')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 70;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+<script>
+// Sticky Back Button JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+  const backButton = document.getElementById('stickyBackButton');
+  
+  // Add pulse animation on page load to draw attention
+  setTimeout(() => {
+    backButton.classList.add('pulse');
+    setTimeout(() => {
+      backButton.classList.remove('pulse');
+    }, 4000);
+  }, 1000);
+  
+  // Force the button to be above everything
+  backButton.style.position = 'fixed';
+  backButton.style.zIndex = '9999';
+});
+
+// Go back function
+function goBack() {
+  const button = document.getElementById('stickyBackButton');
+  
+  // Add animation class to button
+  button.classList.add('clicked');
+  
+  // Remove animation class after animation completes
+  setTimeout(() => {
+    button.classList.remove('clicked');
+  }, 600);
+  
+  // Show your existing preloader (if you have it)
+  const preloader = document.getElementById('back-button-preloader');
+  if (preloader) {
+    preloader.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    
+    // Navigate back after preloader shows
+    setTimeout(() => {
+      document.body.style.overflow = '';
+      window.history.back();
+    }, 2000);
+  } else {
+    // If no preloader found, just go back immediately
+    window.history.back();
+  }
+}
+
+// Handle browser back button
+window.addEventListener('popstate', function(event) {
+  const preloader = document.getElementById('back-button-preloader');
+  if (preloader) {
+    preloader.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    
+    setTimeout(() => {
+      preloader.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 2000);
+  }
+});
+</script>
+</body>
+</html>

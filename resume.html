@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Design - Coding Wala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --vivid-green: #22c55e;
+            --clean-white: #ffffff;
+            --deep-navy: #111827;
+            --light-gray: #f1f5f9;
+            --sun-yellow: #facc15;
+            --coral-pink: #fb7185;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--deep-navy);
+            overflow-x: hidden;
+            background-color: var(--light-gray);
+        }
+
+        /* Loading Animation Styles */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--deep-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: var(--clean-white);
+        }
+
+        .loader-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .loader-logo i {
+            font-size: 2.5rem;
+            color: var(--vivid-green);
+        }
+
+        .loader-animation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .loader-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--vivid-green);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .loader-circle:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loader-circle:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+        }
+
+        .loader-text {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        .preloader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--deep-navy);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .traffic-light {
+            background-color: #333;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-row {
+            width: 80px;
+            height: 80px;
+            background-color: #222;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .light {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .red-light {
+            background-color: #ff4757;
+            animation: blink 2s infinite;
+        }
+
+        .yellow-light {
+            background-color: #ffa502;
+            animation: blink 2s infinite 0.5s;
+        }
+
+        .green-light {
+            background-color: #2ed573;
+            animation: blink 2s infinite 1s;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .loading-status {
+            width: 200px;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .loading-status::after {
+            content: "";
+            display: block;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--vivid-green));
+            border-radius: 3px;
+            animation: loading 1.5s infinite linear;
+        }
+
+        @keyframes loading {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(200%);
+            }
+        }
+
+        .preloader-text {
+            color: var(--clean-white);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Back Button Styles */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--vivid-green));
+            color: var(--clean-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            color: var(--clean-white);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--deep-navy), #1e293b);
+            color: var(--clean-white);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(
+                circle at 20% 30%,
+                rgba(37, 99, 235, 0.2) 0%,
+                transparent 20%
+            ),
+            radial-gradient(
+                circle at 80% 70%,
+                rgba(34, 197, 94, 0.2) 0%,
+                transparent 20%
+            );
+            background-size: 200px 200px;
+            animation: moveBackground 30s linear infinite;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 1;
+        }
+
+        @keyframes moveBackground {
+            0% {
+                background-position: 0 0, 0 0, 0 0;
+            }
+            100% {
+                background-position: 200px 200px, -200px -200px, 100px -100px;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .hero-section h1 {
+            font-weight: 900;
+            margin-bottom: 30px;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            background: linear-gradient(
+                45deg,
+                var(--clean-white),
+                var(--sun-yellow)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-section .one-liner {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 100px 0;
+            background: linear-gradient(
+                180deg,
+                var(--light-gray) 0%,
+                var(--clean-white) 100%
+            );
+            position: relative;
+        }
+
+        .process-section::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light-gray);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: -1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 800;
+            color: var(--deep-navy);
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            border-radius: 3px;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: var(--clean-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .process-step.animate__animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .process-step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .process-step:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--clean-white);
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-icon-1 {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--sun-yellow)
+            );
+        }
+
+        .step-icon-2 {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+        }
+
+        .step-icon-3 {
+            background: linear-gradient(
+                45deg,
+                var(--vivid-green),
+                var(--sun-yellow)
+            );
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 15px;
+        }
+
+        .process-step p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Resume Gallery Section */
+        .resume-gallery {
+            padding: 100px 0;
+            background-color: var(--clean-white);
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .resume-card {
+            background: var(--clean-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid var(--light-gray);
+        }
+
+        .resume-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .resume-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .resume-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .resume-card:hover .resume-image img {
+            transform: scale(1.05);
+        }
+
+        .resume-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .resume-card:hover .resume-overlay {
+            opacity: 1;
+        }
+
+        .preview-btn {
+            background: linear-gradient(
+                45deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .resume-card:hover .preview-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .preview-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .resume-details {
+            padding: 20px;
+        }
+
+        .resume-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 10px;
+        }
+
+        .resume-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .resume-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .buy-now-btn {
+            background-color: var(--vivid-green);
+            color: var(--clean-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .buy-now-btn:hover {
+            background-color: #16a34a;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+            color: var(--clean-white);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .modal-header {
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+            color: var(--clean-white);
+            border: none;
+        }
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-footer {
+            border: none;
+            justify-content: space-between;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--vivid-green);
+            color: var(--clean-white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #16a34a;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+            color: var(--clean-white);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--deep-navy);
+            color: var(--clean-white);
+            padding: 70px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-blue),
+                var(--vivid-green)
+            );
+        }
+
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-form h3 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .contact-form .form-control {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form .form-control:focus {
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .contact-form .btn {
+            background-color: var(--primary-blue);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-info h3 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info p:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-info i {
+            margin-right: 15px;
+            color: var(--vivid-green);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info p:hover i {
+            transform: scale(1.2);
+            color: var(--sun-yellow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 60px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section .one-liner {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .process-step {
+                max-width: 100%;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                margin-top: 30px;
+            }
+        }
+
+        /* Animations */
+        .animate__animated {
+            opacity: 0;
+        }
+
+        .animate__fadeInUp {
+            animation-name: fadeInUp;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 30px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Improved Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="bi bi-code-slash"></i>
+                Coding Wala
+            </div>
+            <div class="loader-animation">
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+                <div class="loader-circle"></div>
+            </div>
+            <div class="loader-text">Preparing Amazing Web Experiences...</div>
+        </div>
+    </div>
+    
+    <div class="preloader-container" id="back-button-preloader" style="display: none;">
+        <div class="loader-container">
+            <div class="traffic-light">
+                <div class="light-row">
+                    <div class="light red-light"></div>
+                </div>
+                <div class="light-row">
+                    <div class="light yellow-light"></div>
+                </div>
+                <div class="light-row">
+                    <div class="light green-light"></div>
+                </div>
+            </div>
+            <div class="loading-status"></div>
+        </div>
+        <div class="preloader-text">Returning to Main Page...</div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-button" id="backButton">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-badge animate__animated animate__fadeInUp">
+                <i class="bi bi-star-fill"></i> Professional Resume Design
+            </div>
+            <h1 class="animate__animated animate__fadeInUp animate__delay-1s">
+                Stand Out with a Professional Resume
+            </h1>
+            <p class="one-liner animate__animated animate__fadeInUp animate__delay-2s">
+                Make a lasting impression with professionally designed resumes that highlight your strengths and get you noticed.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title animate__animated animate__fadeInUp">Our Simple Process</h2>
+            
+            <div class="process-steps">
+                <div class="process-step" data-animation-delay="0.2s">
+                    <div class="step-number">1</div>
+                    <div class="step-icon step-icon-1">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <h3>Preview the Model</h3>
+                    <p>Browse through our collection of professional resume templates and choose the one that best fits your industry and personal style.</p>
+                </div>
+                
+                <div class="process-step" data-animation-delay="0.4s">
+                    <div class="step-number">2</div>
+                    <div class="step-icon step-icon-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3>See If It's Right for You</h3>
+                    <p>Review the template details and imagine how your information would look. Make sure it aligns with your career goals and personal brand.</p>
+                </div>
+                
+                <div class="process-step" data-animation-delay="0.6s">
+                    <div class="step-number">3</div>
+                    <div class="step-icon step-icon-3">
+                        <i class="bi bi-whatsapp"></i>
+                    </div>
+                    <h3>Order on WhatsApp</h3>
+                    <p>Click the "Order Now" button to connect with us on WhatsApp. We'll guide you through the process and create your professional resume.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Gallery Section -->
+    <section class="resume-gallery">
+        <div class="container">
+            <h2 class="section-title animate__animated animate__fadeInUp">Our Resume Templates</h2>
+            
+            <div class="resume-grid">
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="resume-image">
+                        <img src="images\classiccover.png" alt="Professional Resume Template 1">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\classic.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Professional Classic</h3>
+                        <p class="resume-description">Clean and traditional design perfect for corporate environments.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Professional%20Classic%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+                
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="resume-image">
+                        <img src="images\creativecover.png" alt="Modern Resume Template">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\creative.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Modern Creative</h3>
+                        <p class="resume-description">Contemporary design with creative elements for dynamic industries.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Modern%20Creative%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+                
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="resume-image">
+                        <img src="images\elitcover.png" alt="Executive Resume Template">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\elit.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Executive Elite</h3>
+                        <p class="resume-description">Sophisticated design for senior professionals and executives.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Executive%20Elite%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+                
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="resume-image">
+                        <img src="images\scolarcover.png" alt="Minimalist Resume Template">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\scolar.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Minimalist Chic</h3>
+                        <p class="resume-description">Clean and simple design that puts the focus on your content.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Minimalist%20Chic%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+                
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="resume-image">
+                        <img src="images\clichcover.png" alt="Creative Resume Template">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\clich.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Creative Bold</h3>
+                        <p class="resume-description">Eye-catching design for creative professionals and artists.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Creative%20Bold%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+                
+                <div class="resume-card animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="resume-image">
+                        <img src="images\boldcover.png" alt="Academic Resume Template">
+                        <div class="resume-overlay">
+                            <button class="preview-btn" data-bs-toggle="modal" data-bs-target="#resumeModal" data-image="images\bold.png">
+                                <i class="bi bi-eye-fill"></i> Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-details">
+                        <h3 class="resume-title">Academic Scholar</h3>
+                        <p class="resume-description">Formal design optimized for academic and research positions.</p>
+                        <div class="resume-price">₹199</div>
+                        <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20Academic%20Scholar%20resume%20design" class="buy-now-btn">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Preview Modal -->
+    <div class="modal fade" id="resumeModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resumeModalLabel">Resume Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="" class="modal-image" id="modalResumeImage" alt="Resume Preview">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="https://wa.me/917386895149?text=I'm%20interested%20in%20this%20resume%20design" class="whatsapp-btn">
+                        <i class="bi bi-whatsapp"></i> Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info animate__animated animate__fadeInUp">
+                        <h3>Contact Us</h3>
+                        <p><i class="bi bi-telephone-fill"></i> +91 7386895149</p>
+                        <p><i class="bi bi-envelope-fill"></i> codingwalateam@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-form animate__animated animate__fadeInUp">
+                        <h3>Get In Touch</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Service You're Interested In" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                            <button type="submit" class="btn">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Coding Wala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide the main loader when page is fully loaded
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    const loader = document.getElementById('loader');
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                }, 1500);
+            });
+
+            // Handle back button click
+            const backButton = document.getElementById('backButton');
+            const backButtonPreloader = document.getElementById('back-button-preloader');
+            
+            backButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                backButtonPreloader.style.display = 'flex';
+                
+                setTimeout(function() {
+                    window.location.href = 'index.html';
+                }, 2000);
+            });
+
+            // Handle modal image display
+            const resumeModal = document.getElementById('resumeModal');
+            const modalResumeImage = document.getElementById('modalResumeImage');
+            
+            resumeModal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const imageSrc = button.getAttribute('data-image');
+                modalResumeImage.setAttribute('src', imageSrc);
+            });
+            
+            // Handle contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = this.querySelector('input[type="text"]').value;
+                const service = this.querySelectorAll('input[type="text"]')[1].value;
+                const email = this.querySelector('input[type="email"]').value;
+                
+                // Create WhatsApp message
+                const message = `Hello Coding Wala!%0A%0AMy name is ${name}.%0AI'm interested in: ${service}.%0AYou can contact me at: ${email}`;
+                
+                // Open WhatsApp with pre-filled message
+                window.open(`https://wa.me/917386895149?text=${message}`, '_blank');
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Fix animation for process steps
+            const processSteps = document.querySelectorAll('.process-step');
+            
+            // Create intersection observer for process steps
+            const processObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.getAttribute('data-animation-delay') || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        }, parseFloat(delay) * 1000);
+                        processObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe each process step
+            processSteps.forEach(step => {
+                processObserver.observe(step);
+            });
+            
+            // Add animation classes when elements come into view
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.animate__animated').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    
+</body>
+</html>

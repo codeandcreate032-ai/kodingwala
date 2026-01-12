@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodingwala - Design | Develop | Deliver</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Bungee -->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Bungee', cursive;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            /* Animated navy gradient background */
+            background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+        
+        /* Floating Icons */
+        .floating-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0;
+            z-index: 5;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+        
+        .icon-1 {
+            top: 15%;
+            left: 15%;
+            color: #64ffda;
+            animation: float 4s ease-in-out infinite, fadeIn 1s ease-out forwards;
+            animation-delay: 0s, 0.2s;
+        }
+        
+        .icon-2 {
+            top: 15%;
+            right: 15%;
+            color: #ff8c00; /* Orange color */
+            animation: float 4s ease-in-out infinite, fadeIn 1s ease-out forwards;
+            animation-delay: 0.5s, 0.4s;
+        }
+        
+        .icon-3 {
+            bottom: 15%;
+            left: 15%;
+            color: #64ffda;
+            animation: float 4s ease-in-out infinite, fadeIn 1s ease-out forwards;
+            animation-delay: 1s, 0.6s;
+        }
+        
+        .icon-4 {
+            bottom: 15%;
+            right: 15%;
+            color: #ff8c00; /* Orange color */
+            animation: float 4s ease-in-out infinite, fadeIn 1s ease-out forwards;
+            animation-delay: 1.5s, 0.8s;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+        
+        /* Brand Name Styling */
+        .brand-name {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            letter-spacing: 3px;
+            position: relative;
+            text-transform: uppercase;
+        }
+        
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            transform: scale(0);
+            filter: blur(10px);
+            position: relative;
+        }
+        
+        .koding {
+            color: #64ffda;
+        }
+        
+        .wala {
+            color: #ff8c00; /* Orange color */
+        }
+        
+        @keyframes letterReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+                filter: blur(10px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+                filter: blur(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes kodingGlow {
+            0% {
+                text-shadow: 
+                    0 0 5px rgba(100, 255, 218, 0.4),
+                    0 0 10px rgba(100, 255, 218, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 8px rgba(100, 255, 218, 0.6),
+                    0 0 15px rgba(100, 255, 218, 0.4);
+            }
+            100% {
+                text-shadow: 
+                    0 0 6px rgba(100, 255, 218, 0.5),
+                    0 0 12px rgba(100, 255, 218, 0.3);
+            }
+        }
+        
+        @keyframes walaGlow {
+            0% {
+                text-shadow: 
+                    0 0 5px rgba(255, 140, 0, 0.4),
+                    0 0 10px rgba(255, 140, 0, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 8px rgba(255, 140, 0, 0.6),
+                    0 0 15px rgba(255, 140, 0, 0.4);
+            }
+            100% {
+                text-shadow: 
+                    0 0 6px rgba(255, 140, 0, 0.5),
+                    0 0 12px rgba(255, 140, 0, 0.3);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        
+        /* Tagline Styling */
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 30px;
+            opacity: 0;
+            color: white;
+        }
+        
+        .tagline span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInWord {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Particle Canvas */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="container">
+        <!-- Floating Icons -->
+        <i class="floating-icon icon-1 fa-solid fa-lightbulb"></i>
+        <i class="floating-icon icon-2 fa-solid fa-gear"></i>
+        <i class="floating-icon icon-3 fa-solid fa-rocket"></i>
+        <i class="floating-icon icon-4 fa-solid fa-comment"></i>
+        
+        <!-- Brand Name -->
+        <div class="brand-name">
+            <span class="letter koding">K</span>
+            <span class="letter koding">O</span>
+            <span class="letter koding">D</span>
+            <span class="letter koding">I</span>
+            <span class="letter koding">N</span>
+            <span class="letter koding">G</span>
+            <span class="letter wala">W</span>
+            <span class="letter wala">A</span>
+            <span class="letter wala">L</span>
+            <span class="letter wala">A</span>
+        </div>
+        
+        <!-- Tagline -->
+        <div class="tagline">
+            <span>DESIGN</span>
+            <span> • </span>
+            <span>DEVELOP</span>
+            <span> • </span>
+            <span>DELIVER</span>
+        </div>
+    </div>
+    
+    <script>
+        // Animation timeline
+        const letters = document.querySelectorAll('.letter');
+        const brandName = document.querySelector('.brand-name');
+        const tagline = document.querySelector('.tagline');
+        const taglineWords = document.querySelectorAll('.tagline span');
+        
+        // Function to animate letters
+        function animateLetters() {
+            // Animate KODING letters (1.5-4s)
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    letters[i].style.animation = 'letterReveal 0.5s ease-out forwards';
+                }, 1500 + i * 400);
+            }
+            
+            // Pause 0.5s, then animate WALA letters (4.5-6.5s)
+            for (let i = 6; i < 10; i++) {
+                setTimeout(() => {
+                    letters[i].style.animation = 'letterReveal 0.5s ease-out forwards';
+                }, 4500 + (i - 6) * 400);
+            }
+            
+            // Add dual glow effect after all letters appear (7s)
+            setTimeout(() => {
+                // Apply glow animations to each letter individually
+                letters.forEach((letter, index) => {
+                    if (index < 6) {
+                        // Koding letters get teal glow
+                        letter.style.animation = 'letterReveal 0.5s ease-out forwards, kodingGlow 2s ease-in-out infinite alternate, pulseGlow 1.5s ease-in-out infinite';
+                    } else {
+                        // Wala letters get orange glow
+                        letter.style.animation = 'letterReveal 0.5s ease-out forwards, walaGlow 2s ease-in-out infinite alternate, pulseGlow 1.5s ease-in-out infinite';
+                    }
+                });
+                
+                createParticleBurst();
+                animateTagline();
+            }, 7000);
+        }
+        
+        // Function to animate tagline
+        function animateTagline() {
+            tagline.style.opacity = '1';
+            
+            taglineWords.forEach((word, index) => {
+                setTimeout(() => {
+                    word.style.animation = 'fadeInWord 0.5s ease-out forwards';
+                }, index * 200);
+            });
+        }
+        
+        // Completely redesigned particle burst effect
+        function createParticleBurst() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Enhanced Particle class with multiple types and behaviors
+            class Particle {
+                constructor(x, y, type = 'star', color = null) {
+                    this.x = x;
+                    this.y = y;
+                    this.type = type;
+                    
+                    // Size based on type
+                    if (type === 'star') {
+                        this.size = Math.random() * 4 + 1.5;
+                    } else if (type === 'circle') {
+                        this.size = Math.random() * 3 + 1;
+                    } else if (type === 'diamond') {
+                        this.size = Math.random() * 3.5 + 1.5;
+                    } else if (type === 'hexagon') {
+                        this.size = Math.random() * 3 + 1;
+                    } else { // trail
+                        this.size = Math.random() * 2 + 0.5;
+                    }
+                    
+                    this.baseSize = this.size;
+                    
+                    // Velocity based on type
+                    if (type === 'trail') {
+                        const angle = Math.random() * Math.PI * 2;
+                        const velocity = Math.random() * 2 + 1;
+                        this.speedX = Math.cos(angle) * velocity;
+                        this.speedY = Math.sin(angle) * velocity;
+                    } else {
+                        // More explosive burst pattern
+                        const angle = Math.random() * Math.PI * 2;
+                        const velocity = Math.random() * 20 + 8;
+                        this.speedX = Math.cos(angle) * velocity;
+                        this.speedY = Math.sin(angle) * velocity;
+                    }
+                    
+                    // Color assignment
+                    if (color) {
+                        this.color = color;
+                    } else {
+                        const colorChoice = Math.random();
+                        if (colorChoice < 0.4) {
+                            this.color = '#64ffda'; // Teal
+                        } else if (colorChoice < 0.8) {
+                            this.color = '#ff8c00'; // Orange
+                        } else {
+                            this.color = '#ffffff'; // White accent
+                        }
+                    }
+                    
+                    this.alpha = 1;
+                    this.decay = type === 'trail' ? 0.01 : Math.random() * 0.015 + 0.008;
+                    this.twinkle = Math.random() * 0.5 + 0.5;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.3;
+                    this.trail = [];
+                    this.maxTrailLength = type === 'trail' ? 15 : 10;
+                    this.pulsePhase = Math.random() * Math.PI * 2;
+                    this.gravity = type === 'trail' ? 0.05 : 0.15;
+                    this.friction = type === 'trail' ? 0.99 : 0.97;
+                }
+                
+                update() {
+                    // Add current position to trail
+                    this.trail.push({ x: this.x, y: this.y, alpha: this.alpha });
+                    if (this.trail.length > this.maxTrailLength) {
+                        this.trail.shift();
+                    }
+                    
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    // Apply physics
+                    this.speedY += this.gravity;
+                    this.speedX *= this.friction;
+                    this.speedY *= this.friction;
+                    
+                    this.alpha -= this.decay;
+                    
+                    // Twinkle effect
+                    this.twinkle += 0.1;
+                    if (this.twinkle > 1) this.twinkle = 0.3;
+                    
+                    // Rotation
+                    this.rotation += this.rotationSpeed;
+                    
+                    // Size pulsing
+                    this.pulsePhase += 0.1;
+                    this.size = this.baseSize + Math.sin(this.pulsePhase) * 0.8;
+                    
+                    if (this.alpha <= 0) {
+                        this.alpha = 0;
+                    }
+                }
+                
+                draw() {
+                    // Draw trail with gradient
+                    if (this.trail.length > 1) {
+                        ctx.save();
+                        for (let i = 1; i < this.trail.length; i++) {
+                            const point = this.trail[i];
+                            const prevPoint = this.trail[i - 1];
+                            const alpha = point.alpha * (i / this.trail.length) * 0.4;
+                            
+                            ctx.globalAlpha = alpha;
+                            ctx.strokeStyle = this.color;
+                            ctx.lineWidth = this.size * (i / this.trail.length);
+                            ctx.lineCap = 'round';
+                            
+                            ctx.beginPath();
+                            ctx.moveTo(prevPoint.x, prevPoint.y);
+                            ctx.lineTo(point.x, point.y);
+                            ctx.stroke();
+                        }
+                        ctx.restore();
+                    }
+                    
+                    // Draw main particle
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha * this.twinkle;
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    
+                    // Enhanced glow effect
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = this.color;
+                    
+                    // Draw shape based on type
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    
+                    if (this.type === 'star') {
+                        // Draw 8-pointed star
+                        const spikes = 8;
+                        const outerRadius = this.size;
+                        const innerRadius = this.size * 0.5;
+                        
+                        for (let i = 0; i < spikes * 2; i++) {
+                            const radius = i % 2 === 0 ? outerRadius : innerRadius;
+                            const angle = (Math.PI / spikes) * i;
+                            const x = Math.cos(angle) * radius;
+                            const y = Math.sin(angle) * radius;
+                            
+                            if (i === 0) {
+                                ctx.moveTo(x, y);
+                            } else {
+                                ctx.lineTo(x, y);
+                            }
+                        }
+                    } else if (this.type === 'circle') {
+                        // Draw circle with gradient
+                        const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                        gradient.addColorStop(0, 'white');
+                        gradient.addColorStop(0.3, this.color);
+                        gradient.addColorStop(1, this.color);
+                        ctx.fillStyle = gradient;
+                        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    } else if (this.type === 'diamond') {
+                        // Draw diamond
+                        ctx.moveTo(0, -this.size);
+                        ctx.lineTo(this.size, 0);
+                        ctx.lineTo(0, this.size);
+                        ctx.lineTo(-this.size, 0);
+                    } else if (this.type === 'hexagon') {
+                        // Draw hexagon
+                        for (let i = 0; i < 6; i++) {
+                            const angle = (Math.PI * 2 / 6) * i;
+                            const x = Math.cos(angle) * this.size;
+                            const y = Math.sin(angle) * this.size;
+                            
+                            if (i === 0) {
+                                ctx.moveTo(x, y);
+                            } else {
+                                ctx.lineTo(x, y);
+                            }
+                        }
+                    } else { // trail
+                        // Draw small circle for trail particles
+                        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    }
+                    
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Add inner bright core
+                    if (this.type !== 'trail') {
+                        ctx.globalAlpha = this.alpha * this.twinkle;
+                        ctx.fillStyle = 'white';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size * 0.3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    ctx.restore();
+                }
+            }
+            
+            // Create explosion ring effect
+            function createExplosionRing(centerX, centerY, radius, particleCount, color, type) {
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 / particleCount) * i;
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    
+                    const particle = new Particle(x, y, type, color);
+                    
+                    // Make ring explode outward
+                    const explosionForce = 8;
+                    particle.speedX = Math.cos(angle) * explosionForce;
+                    particle.speedY = Math.sin(angle) * explosionForce;
+                    
+                    particles.push(particle);
+                }
+            }
+            
+            // Create spiral burst effect
+            function createSpiralBurst(centerX, centerY, particleCount, color) {
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 / particleCount) * i * 3; // 3 full rotations
+                    const radius = 10 + i * 0.5;
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    
+                    const particle = new Particle(x, y, 'star', color);
+                    
+                    // Tangential velocity for spiral effect
+                    const tangentAngle = angle + Math.PI / 2;
+                    const velocity = 5 + i * 0.2;
+                    particle.speedX = Math.cos(tangentAngle) * velocity;
+                    particle.speedY = Math.sin(tangentAngle) * velocity;
+                    
+                    particles.push(particle);
+                }
+            }
+            
+            // Create firework-like burst
+            function createFirework(centerX, centerY, color) {
+                const particleCount = 50;
+                const type = ['star', 'circle', 'diamond', 'hexagon'][Math.floor(Math.random() * 4)];
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 / particleCount) * i;
+                    const velocity = 8 + Math.random() * 7;
+                    
+                    const particle = new Particle(centerX, centerY, type, color);
+                    particle.speedX = Math.cos(angle) * velocity;
+                    particle.speedY = Math.sin(angle) * velocity;
+                    
+                    particles.push(particle);
+                }
+            }
+            
+            // Create trailing comets
+            function createComet(centerX, centerY, color) {
+                const particle = new Particle(centerX, centerY, 'trail', color);
+                particle.speedX = (Math.random() - 0.5) * 15;
+                particle.speedY = -10 - Math.random() * 5;
+                particle.decay = 0.005;
+                particle.maxTrailLength = 20;
+                
+                particles.push(particle);
+            }
+            
+            // Create particles array
+            const particles = [];
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            // Phase 1: Initial central explosion
+            setTimeout(() => {
+                // Create multiple types of particles for variety
+                for (let i = 0; i < 80; i++) {
+                    const type = ['star', 'circle', 'diamond', 'hexagon'][Math.floor(Math.random() * 4)];
+                    particles.push(new Particle(centerX, centerY, type));
+                }
+                
+                // Add some larger particles
+                for (let i = 0; i < 20; i++) {
+                    const particle = new Particle(centerX, centerY, 'star');
+                    particle.size *= 1.5;
+                    particle.baseSize = particle.size;
+                    particles.push(particle);
+                }
+            }, 100);
+            
+            // Phase 2: Ring explosions
+            setTimeout(() => {
+                createExplosionRing(centerX, centerY, 50, 40, '#64ffda', 'star');
+                createExplosionRing(centerX, centerY, 70, 50, '#ff8c00', 'circle');
+            }, 300);
+            
+            // Phase 3: Spiral bursts
+            setTimeout(() => {
+                createSpiralBurst(centerX, centerY, 60, '#64ffda');
+                createSpiralBurst(centerX, centerY, 60, '#ff8c00');
+            }, 600);
+            
+            // Phase 4: Firework bursts
+            setTimeout(() => {
+                createFirework(centerX - 100, centerY - 50, '#64ffda');
+                createFirework(centerX + 100, centerY - 50, '#ff8c00');
+                createFirework(centerX, centerY + 50, '#ffffff');
+            }, 900);
+            
+            // Phase 5: Comets
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    createComet(
+                        centerX + (Math.random() - 0.5) * 200,
+                        centerY + (Math.random() - 0.5) * 100,
+                        Math.random() > 0.5 ? '#64ffda' : '#ff8c00'
+                    );
+                }
+            }, 1200);
+            
+            // Phase 6: Final grand explosion
+            setTimeout(() => {
+                for (let i = 0; i < 100; i++) {
+                    const type = ['star', 'circle', 'diamond', 'hexagon'][Math.floor(Math.random() * 4)];
+                    const particle = new Particle(centerX, centerY, type);
+                    particle.size = Math.random() * 5 + 2;
+                    particle.baseSize = particle.size;
+                    particles.push(particle);
+                }
+            }, 1500);
+            
+            // Add continuous sparkles
+            setInterval(() => {
+                if (particles.length < 300) { // Limit total particles
+                    const sparkle = new Particle(
+                        centerX + (Math.random() - 0.5) * 300,
+                        centerY + (Math.random() - 0.5) * 200,
+                        'star',
+                        Math.random() > 0.5 ? '#64ffda' : '#ff8c00'
+                    );
+                    sparkle.speedX *= 0.2;
+                    sparkle.speedY *= 0.2;
+                    sparkle.size *= 0.5;
+                    sparkle.decay = 0.02;
+                    particles.push(sparkle);
+                }
+            }, 200);
+            
+            // Animation loop
+            function animate() {
+                // Create fade trail effect
+                ctx.fillStyle = 'rgba(10, 25, 47, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                let allGone = true;
+                
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    if (particles[i].alpha > 0) {
+                        particles[i].update();
+                        particles[i].draw();
+                        allGone = false;
+                    } else {
+                        particles.splice(i, 1);
+                    }
+                }
+                
+                if (!allGone || particles.length > 0) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            
+            animate();
+        }
+        
+        // Start animation when page loads
+        window.addEventListener('load', () => {
+            animateLetters();
+        });
+        
+        // Handle window resize for canvas
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('particleCanvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
